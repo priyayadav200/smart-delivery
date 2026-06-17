@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartDelivery — Interactive Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+    <a href="/" class="topbar-brand">SmartDelivery</a>
+    <div class="topbar-search">
+        <input type="text" id="searchInput" placeholder="Search restaurants, food... (Trie autocomplete)" autocomplete="off">
+        <div id="searchDropdown" class="search-dropdown"></div>
+    </div>
+    <div class="topbar-user">by Priya Yadav</div>
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-label">MODULES</div>
+    <button class="sidebar-btn active" data-module="search" onclick="showModule('search')">
+        <span class="sb-icon">&#x1F50D;</span> Trie Search
+    </button>
+    <button class="sidebar-btn" data-module="restaurants" onclick="showModule('restaurants')">
+        <span class="sb-icon">&#x1F37D;&#xFE0F;</span> Restaurants
+    </button>
+    <button class="sidebar-btn" data-module="orders" onclick="showModule('orders')">
+        <span class="sb-icon">&#x1F4E6;</span> Order Queue
+    </button>
+    <button class="sidebar-btn" data-module="riders" onclick="showModule('riders')">
+        <span class="sb-icon">&#x1F6F5;</span> Rider Dispatch
+    </button>
+    <button class="sidebar-btn" data-module="route" onclick="showModule('route')">
+        <span class="sb-icon">&#x1F5FA;&#xFE0F;</span> Route Planner
+    </button>
+    <button class="sidebar-btn" data-module="delivery" onclick="showModule('delivery')">
+        <span class="sb-icon">&#x1F4E6;</span> Multi-Delivery
+    </button>
+    <button class="sidebar-btn" data-module="trending" onclick="showModule('trending')">
+        <span class="sb-icon">&#x1F525;</span> Trending
+    </button>
+    <button class="sidebar-btn" data-module="analytics" onclick="showModule('analytics')">
+        <span class="sb-icon">&#x1F4CA;</span> Analytics
+    </button>
+    <div class="sidebar-label" style="margin-top:24px">DSA INFO</div>
+    <button class="sidebar-btn" data-module="dsamap" onclick="showModule('dsamap')">
+        <span class="sb-icon">&#x1F9E0;</span> DSA Map
+    </button>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+    <!-- SEARCH MODULE -->
+    <div id="mod-search" class="module active">
+        <div class="module-header">
+            <div>
+                <h2>Trie-Based Autocomplete Search</h2>
+                <p class="module-desc">Type a prefix and watch the Trie traverse character-by-character in O(L) time</p>
+            </div>
+            <span class="dsa-chip trie">DSA: Trie</span>
+        </div>
+        <div class="learn-panel">
+            <div class="learn-toggle" onclick="toggleLearn(this)">
+                <span>&#x1F4D6; How It Works — Trie Data Structure</span>
+                <span class="learn-arrow">&#x25BC;</span>
+            </div>
+            <div class="learn-content">
+                <div class="learn-section">
+                    <h4>What is a Trie?</h4>
+                    <p>A Trie (pronounced "try") is a tree-like data structure where each node represents a single character. Words are stored character-by-character from root to leaf.</p>
+                    <div class="learn-visual">
+                        <pre>
+        (root)
+       /  |  \
+      p   b   d
+      |   |   |
+      i   u   o
+      |   |   |
+      z   r   s
+      |   |   |
+      z   g   a
+      |   |
+      a   e
+      |   |
+  Pizza  Burger  Dosa</pre>
+                    </div>
+                </div>
+                <div class="learn-section">
+                    <h4>Why Trie over Array.filter()?</h4>
+                    <div class="learn-compare">
+                        <div class="learn-bad">
+                            <strong>Array Filter — O(n)</strong>
+                            <p>Scans ALL restaurants every keystroke. With 10,000 restaurants, it checks all 10,000.</p>
+                            <code>restaurants.filter(r => r.name.startsWith(prefix))</code>
+                        </div>
+                        <div class="learn-good">
+                            <strong>Trie — O(L)</strong>
+                            <p>Only traverses L characters (prefix length). "piz" = 3 steps regardless of total restaurants.</p>
+                            <code>trie.searchPrefix("piz") // 3 node hops</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="learn-section">
+                    <h4>Backend Code (dsa/trie.js)</h4>
+                    <pre class="code-block">
+class TrieNode {
+    constructor() {
+        this.children = {};  // Map of char -> TrieNode
+        this.isEnd = false;  // Is this the end of a word?
+        this.data = null;    // Store restaurant data at end
+    }
+}
+
+// INSERT: "Pizza" -> P->I->Z->Z->A (mark end, store data)
+insert(word, data) {
+    let node = this.root;
+    for (const ch of word.toLowerCase()) {
+        if (!node.children[ch])
+            node.children[ch] = new TrieNode();
+        node = node.children[ch]; // Move to child
+    }
+    node.isEnd = true;
+    node.data = data; // Store restaurant info
+}
+
+// SEARCH: "piz" -> traverse P->I->Z, collect all words below
+searchPrefix(prefix) {
+    let node = this.root;
+    for (const ch of prefix.toLowerCase()) {
+        if (!node.children[ch]) return []; // No match
+        node = node.children[ch];
+    }
+    return this._collect(node, prefix); // DFS below
+}</pre>
+                </div>
+                <div class="learn-section">
+                    <h4>API Endpoint</h4>
+                    <code class="code-inline">GET /api/search?q=piz</code>
+                    <p>Returns matching restaurants + traversal steps for visualization. The server initializes the Trie at startup by inserting all restaurant names, cuisines, and food item names.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-demo">
+            <input type="text" id="trieInput" class="big-input" placeholder="Type: piz, bur, bir, pan, momo..." oninput="trieSearch(this.value)">
+            <div class="algo-info" id="trieInfo"></div>
+        </div>
+        <div class="two-col">
+            <div>
+                <h3 class="sub-title">Traversal Steps</h3>
+                <div id="trieSteps" class="steps-box"><p class="empty-msg">Start typing to see Trie traversal...</p></div>
+            </div>
+            <div>
+                <h3 class="sub-title">Results</h3>
+                <div id="trieResults" class="results-box"><p class="empty-msg">Results will appear here</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESTAURANTS MODULE -->
+    <div id="mod-restaurants" class="module">
+        <div class="module-header">
+            <div>
+                <h2>Restaurants</h2>
+                <p class="module-desc">15 restaurants across Gurgaon with menus, ratings, and order counts</p>
+            </div>
+        </div>
+        <div id="restaurantGrid" class="restaurant-grid"></div>
+        <div id="restaurantDetail" class="restaurant-detail" style="display:none"></div>
+    </div>
+
+    <!-- ORDERS MODULE -->
+    <div id="mod-orders" class="module">
+        <div class="module-header">
+            <div>
+                <h2>Order Processing Queue (FIFO)</h2>
+                <p class="module-desc">Orders are processed First-In-First-Out. Place an order and watch the state machine.</p>
+            </div>
+            <span class="dsa-chip queue">DSA: Queue</span>
+        </div>
+        <div class="learn-panel">
+            <div class="learn-toggle" onclick="toggleLearn(this)">
+                <span>&#x1F4D6; How It Works — Queue + State Machine</span>
+                <span class="learn-arrow">&#x25BC;</span>
+            </div>
+            <div class="learn-content">
+                <div class="learn-section">
+                    <h4>What is a Queue?</h4>
+                    <p>A Queue follows <strong>FIFO</strong> (First In, First Out). The first order placed is the first one processed — just like a real restaurant kitchen.</p>
+                    <div class="learn-visual">
+                        <pre>
+  ENQUEUE (back)          DEQUEUE (front)
+       |                       |
+  [Order3] [Order2] [Order1] -->  Process Order1 first
+       |                       |
+  New orders join    First order leaves
+  at the back        from the front</pre>
+                    </div>
+                </div>
+                <div class="learn-section">
+                    <h4>Order State Machine</h4>
+                    <p>Each order moves through a fixed lifecycle. This is a <strong>finite state machine</strong> — the order can only move forward, never backward.</p>
+                    <div class="learn-visual">
+                        <pre>
+  Placed --> Accepted --> Preparing --> Picked Up --> On The Way --> Delivered
+    |           |            |             |              |            |
+  Customer   Restaurant   Kitchen       Rider          Rider       Customer
+  clicks     confirms     cooking      picks up      driving      receives</pre>
+                    </div>
+                </div>
+                <div class="learn-section">
+                    <h4>Backend Code (dsa/queue.js)</h4>
+                    <pre class="code-block">
+class Queue {
+    constructor() {
+        this.items = [];
+        this.head = 0;  // Pointer to front
+    }
+
+    enqueue(item) {         // O(1) — add to back
+        this.items.push(item);
+    }
+
+    dequeue() {             // O(1) — remove from front
+        if (this.isEmpty()) return null;
+        const item = this.items[this.head];
+        this.head++;        // Move pointer forward
+        return item;
+    }
+}
+
+// State transitions
+const ORDER_STATES = [
+    'placed', 'accepted', 'preparing',
+    'picked_up', 'on_the_way', 'delivered'
+];
+
+function getNextState(current) {
+    const idx = ORDER_STATES.indexOf(current);
+    return ORDER_STATES[idx + 1] || null;
+}</pre>
+                </div>
+                <div class="learn-section">
+                    <h4>API Endpoints</h4>
+                    <code class="code-inline">POST /api/orders</code> — Place order (enqueue)<br>
+                    <code class="code-inline">POST /api/orders/:id/advance</code> — Move to next state<br>
+                    <code class="code-inline">POST /api/queue/process</code> — Dequeue next order<br>
+                    <p style="margin-top:8px">When order reaches "accepted" state, a rider is auto-assigned using Min Heap (see Rider Dispatch module).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-actions">
+            <button class="btn btn-primary" onclick="placeRandomOrder()">Place Random Order</button>
+            <button class="btn btn-outline" onclick="processQueue()">Process Next in Queue</button>
+        </div>
+        <div class="two-col">
+            <div>
+                <h3 class="sub-title">Order Queue</h3>
+                <div id="orderQueue" class="queue-box"><p class="empty-msg">No orders yet. Place an order!</p></div>
+            </div>
+            <div>
+                <h3 class="sub-title">All Orders (click to advance state)</h3>
+                <div id="orderList" class="order-list"><p class="empty-msg">Orders will appear here</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIDERS MODULE -->
+    <div id="mod-riders" class="module">
+        <div class="module-header">
+            <div>
+                <h2>Rider Assignment Engine</h2>
+                <p class="module-desc">Select a restaurant — Min Heap ranks riders by distance, nearest gets assigned first</p>
+            </div>
+            <span class="dsa-chip heap">DSA: Min Heap</span>
+        </div>
+        <div class="learn-panel">
+            <div class="learn-toggle" onclick="toggleLearn(this)">
+                <span>&#x1F4D6; How It Works — Min Heap (Priority Queue)</span>
+                <span class="learn-arrow">&#x25BC;</span>
+            </div>
+            <div class="learn-content">
+                <div class="learn-section">
+                    <h4>The Problem</h4>
+                    <p>Restaurant is at Sector 29. There are 8 riders at different distances. Which rider should be assigned? We need the <strong>nearest rider instantly</strong>.</p>
+                    <div class="learn-visual">
+                        <pre>
+  Restaurant: Sector 29
+
+  Riders:
+    Rahul  = 0.3 km    <-- NEAREST (assign this one!)
+    Amit   = 1.2 km
+    Deepak = 0.8 km
+    Vikram = 2.5 km</pre>
+                    </div>
+                </div>
+                <div class="learn-section">
+                    <h4>Why Min Heap over Sorting?</h4>
+                    <div class="learn-compare">
+                        <div class="learn-bad">
+                            <strong>Array Sort — O(n log n)</strong>
+                            <p>Sort ALL riders, then pick first. Wasteful if we only need the top 1.</p>
+                        </div>
+                        <div class="learn-good">
+                            <strong>Min Heap — O(n) build + O(log n) extract</strong>
+                            <p>Insert all riders, extractMin gives nearest in O(log n). The heap keeps smallest at the root automatically.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="learn-section">
+                    <h4>How Min Heap Works</h4>
+                    <div class="learn-visual">
+                        <pre>
+  Insert riders with distances:
+
+       0.3 (Rahul)       <-- Root = minimum
+      /         \
+   0.8 (Deepak)  1.2 (Amit)
+    /
+  2.5 (Vikram)
+
+  extractMin() -> Returns Rahul (0.3 km)
+  Heap restructures -> Deepak becomes new root</pre>
+                    </div>
+                </div>
+                <div class="learn-section">
+                    <h4>Backend Code (dsa/heap.js)</h4>
+                    <pre class="code-block">
+class MinHeap {
+    insert(item) {
+        this.heap.push(item);
+        this._bubbleUp(this.heap.length - 1);
+        // New item "bubbles up" until it's bigger than parent
+    }
+
+    extractMin() {
+        const min = this.heap[0];       // Root = smallest
+        const last = this.heap.pop();
+        this.heap[0] = last;
+        this._sinkDown(0);              // Fix heap property
+        return min;
+    }
+
+    _bubbleUp(i) {
+        while (i > 0) {
+            const parent = Math.floor((i - 1) / 2);
+            if (this.heap[i] >= this.heap[parent]) break;
+            // Swap with parent if smaller
+            [this.heap[i], this.heap[parent]] =
+                [this.heap[parent], this.heap[i]];
+            i = parent;
+        }
+    }
+}
+
+// Usage in server.js:
+const heap = new MinHeap();
+riders.forEach(r => {
+    const dist = haversineDistance(r, restaurant);
+    heap.insert({ ...r, distance: dist });
+});
+const nearest = heap.extractMin(); // Assigned!</pre>
+                </div>
+                <div class="learn-section">
+                    <h4>Real-World Usage</h4>
+                    <p><strong>Swiggy, Uber, Zomato</strong> — all use heap/priority queue for rider dispatch. When you order food, this exact logic runs to find the nearest delivery partner.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rider-select">
+            <label>Select Restaurant:</label>
+            <select id="riderRestaurant" onchange="assignRiders()">
+                <option value="">-- Choose --</option>
+            </select>
+        </div>
+        <div id="riderResult" class="rider-result"></div>
+    </div>
+
+    <!-- ROUTE MODULE -->
+    <div id="mod-route" class="module">
+        <div class="module-header">
+            <div>
+                <h2>Route Planning — Dijkstra's Algorithm</h2>
+                <p class="module-desc">Find shortest path through the city road network</p>
+            </div>
+            <span class="dsa-chip graph">DSA: Dijkstra</span>
+        </div>
+        <div class="learn-panel">
+            <div class="learn-toggle" onclick="toggleLearn(this)">
+                <span>&#x1F4D6; How It Works — Graph + Dijkstra's Algorithm</span>
+                <span class="learn-arrow">&#x25BC;</span>
+            </div>
+            <div class="learn-content">
+                <div class="learn-section">
+                    <h4>City as a Graph</h4>
+                    <p>The city road network is modeled as a <strong>weighted graph</strong>. Nodes = locations (Sector 29, DLF Phase 3, etc). Edges = roads with distance (minutes) as weights.</p>
+                    <div class="learn-visual">
+                        <pre>
+  Sector 29 ---3min--- Sector 14 ---2min--- Golf Course Rd
+      |                    |                     |
+    2min                 1min                   2min
+      |                    |                     |
+  Huda Market          Sector 15            MG Road
+      |                                         |
+    3min                                      2min
+      |                                         |
+  Sector 43 ---3min--- Sector 56          Galleria Mkt</pre>
+                    </div>
+                </div>
+                <div class="learn-section">
+                    <h4>Why Dijkstra's?</h4>
+                    <p>BFS finds shortest path in unweighted graphs. But roads have different distances — we need to account for <strong>weights</strong>. Dijkstra picks the node with smallest total distance at each step.</p>
+                </div>
+                <div class="learn-section">
+                    <h4>Algorithm Steps</h4>
+                    <pre class="code-block">
+1. Set distance to start = 0, all others = Infinity
+2. Pick unvisited node with SMALLEST distance
+3. For each neighbor:
+   - Calculate: current_dist + edge_weight
+   - If smaller than known distance, UPDATE it
+4. Mark current node as visited
+5. Repeat until destination reached
+
+Example: Sector 29 to Cyber Hub
+  Start: Sec29(0)
+  Visit Sec29: update Huda(2), Sec14(3), Sec43(4)
+  Visit Huda(2): update Sec15(5), Sec47(4)
+  Visit Sec14(3): update GolfCourse(5), Sec15(4)
+  Visit Sec43(4): ...
+  ... eventually reach Cyber Hub with shortest total</pre>
+                </div>
+                <div class="learn-section">
+                    <h4>Backend Code (dsa/graph.js)</h4>
+                    <pre class="code-block">
+dijkstra(start, end) {
+    const distances = {};  // shortest known distance to each node
+    const previous = {};   // which node leads to shortest path
+
+    // Step 1: Initialize
+    for (const node of this.getNodes()) {
+        distances[node] = Infinity;
+    }
+    distances[start] = 0;
+
+    while (true) {
+        // Step 2: Pick unvisited node with smallest distance
+        let current = null, minDist = Infinity;
+        for (const node of unvisited) {
+            if (distances[node] < minDist) {
+                current = node;
+                minDist = distances[node];
+            }
+        }
+
+        // Step 3: Update neighbors
+        for (const { neighbor, weight } of adjacencyList[current]) {
+            const newDist = distances[current] + weight;
+            if (newDist < distances[neighbor]) {
+                distances[neighbor] = newDist;  // Found shorter path!
+                previous[neighbor] = current;
+            }
+        }
+    }
+
+    // Step 4: Reconstruct path using 'previous' chain
+    // end -> previous[end] -> previous[previous[end]] -> start
+}</pre>
+                </div>
+                <div class="learn-section">
+                    <h4>Complexity</h4>
+                    <p><strong>O((V + E) log V)</strong> with priority queue. V = vertices (12 locations), E = edges (18 roads). Google Maps uses a variant of Dijkstra (A* algorithm) for navigation.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="route-controls">
+            <div>
+                <label>From:</label>
+                <select id="routeFrom"></select>
+            </div>
+            <div>
+                <label>To:</label>
+                <select id="routeTo"></select>
+            </div>
+            <button class="btn btn-primary" onclick="findRoute()">Find Shortest Path</button>
+        </div>
+        <div id="routeResult" class="route-result"></div>
+    </div>
+
+    <!-- MULTI-DELIVERY MODULE -->
+    <div id="mod-delivery" class="module">
+        <div class="module-header">
+            <div>
+                <h2>Multi-Order Delivery Optimization</h2>
+                <p class="module-desc">Rider carries multiple orders — Greedy picks nearest customer first at each step</p>
+            </div>
+            <span class="dsa-chip greedy">DSA: Greedy</span>
+        </div>
+        <div class="learn-panel">
+            <div class="learn-toggle" onclick="toggleLearn(this)">
+                <span>&#x1F4D6; How It Works — Greedy Algorithm</span>
+                <span class="learn-arrow">&#x25BC;</span>
+            </div>
+            <div class="learn-content">
+                <div class="learn-section">
+                    <h4>The Problem</h4>
+                    <p>Rider has 4 orders to deliver. What's the best sequence? This is a simplified <strong>Travelling Salesman Problem (TSP)</strong>.</p>
+                    <div class="learn-visual">
+                        <pre>
+  Rider at: Sector 29
+
+  Deliveries:
+    Ankit  (Sec 29)   = 0.3 km
+    Priya  (DLF Ph3)  = 1.5 km
+    Rohit  (Sec 56)   = 0.9 km
+    Sneha  (MG Road)  = 1.1 km</pre>
+                    </div>
+                </div>
+                <div class="learn-section">
+                    <h4>Greedy Strategy: Nearest First</h4>
+                    <p>At each step, deliver to the <strong>closest undelivered customer</strong>. This gives a good (not always optimal) solution in O(n²) time.</p>
+                    <div class="learn-visual">
+                        <pre>
+  Step 1: Nearest = Ankit (0.3 km)  --> Deliver!
+  Step 2: From Ankit, Nearest = Rohit (0.7 km) --> Deliver!
+  Step 3: From Rohit, Nearest = Sneha (0.9 km) --> Deliver!
+  Step 4: Only Priya left (1.2 km) --> Deliver!
+
+  Total: 0.3 + 0.7 + 0.9 + 1.2 = 3.1 km</pre>
+                    </div>
+                </div>
+                <div class="learn-section">
+                    <h4>Backend Code (dsa/greedy.js)</h4>
+                    <pre class="code-block">
+function optimizeDeliveryRoute(riderLocation, deliveries) {
+    const remaining = [...deliveries];
+    const route = [];
+    let current = riderLocation;
+
+    while (remaining.length > 0) {
+        // Find nearest undelivered customer
+        let nearestIdx = 0, nearestDist = Infinity;
+
+        for (let i = 0; i < remaining.length; i++) {
+            const dist = haversineDistance(current, remaining[i]);
+            if (dist < nearestDist) {
+                nearestDist = dist;
+                nearestIdx = i;
+            }
+        }
+
+        // Greedy choice: pick nearest
+        const chosen = remaining.splice(nearestIdx, 1)[0];
+        route.push(chosen);
+        current = chosen.location; // Move rider
+    }
+
+    return route; // Optimized sequence
+}</pre>
+                </div>
+                <div class="learn-section">
+                    <h4>Why Greedy and not Brute Force?</h4>
+                    <div class="learn-compare">
+                        <div class="learn-bad">
+                            <strong>Brute Force — O(n!)</strong>
+                            <p>Check ALL permutations. For 10 deliveries = 3,628,800 combinations. Way too slow.</p>
+                        </div>
+                        <div class="learn-good">
+                            <strong>Greedy — O(n²)</strong>
+                            <p>For 10 deliveries = 100 comparisons. Not always perfect, but fast and practically good enough.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="optimizeDelivery()">Run Greedy Optimization</button>
+        <div id="deliveryResult" class="delivery-result"></div>
+    </div>
+
+    <!-- TRENDING MODULE -->
+    <div id="mod-trending" class="module">
+        <div class="module-header">
+            <div>
+                <h2>Trending Restaurants — Top-K</h2>
+                <p class="module-desc">Max Heap extracts top restaurants by order count without full sort</p>
+            </div>
+            <span class="dsa-chip heap">DSA: Max Heap</span>
+        </div>
+        <div class="learn-panel">
+            <div class="learn-toggle" onclick="toggleLearn(this)">
+                <span>&#x1F4D6; How It Works — Max Heap (Top-K Problem)</span>
+                <span class="learn-arrow">&#x25BC;</span>
+            </div>
+            <div class="learn-content">
+                <div class="learn-section">
+                    <h4>The Top-K Problem</h4>
+                    <p>Given 15 restaurants with order counts, find the <strong>Top 10</strong>. Sorting works but Max Heap is more efficient when K &lt;&lt; N.</p>
+                </div>
+                <div class="learn-section">
+                    <h4>Max Heap vs Min Heap</h4>
+                    <div class="learn-visual">
+                        <pre>
+  Min Heap: smallest at root    Max Heap: largest at root
+  (used for rider dispatch)     (used for trending)
+
+       0.3                          6200
+      /   \                        /    \
+    0.8   1.2                   5100   4500
+                               /
+                             4100</pre>
+                    </div>
+                    <p>Max Heap keeps the restaurant with MOST orders at the root. Extract 10 times = Top 10 restaurants.</p>
+                </div>
+                <div class="learn-section">
+                    <h4>Backend Code</h4>
+                    <pre class="code-block">
+// MaxHeap extends MinHeap with reversed comparator
+class MaxHeap extends MinHeap {
+    constructor() {
+        super((a, b) => b.value - a.value); // Reverse!
+    }
+}
+
+// Usage:
+const heap = new MaxHeap();
+restaurants.forEach(r =>
+    heap.insert({ ...r, value: r.orders })
+);
+
+// Extract Top 10
+for (let i = 0; i < 10; i++) {
+    top.push(heap.extractMax());
+}</pre>
+                </div>
+            </div>
+        </div>
+        <div id="trendingResult" class="trending-result"></div>
+    </div>
+
+    <!-- ANALYTICS MODULE -->
+    <div id="mod-analytics" class="module">
+        <div class="module-header">
+            <div>
+                <h2>Admin Analytics Dashboard</h2>
+                <p class="module-desc">Aggregated metrics using prefix sum calculations</p>
+            </div>
+            <span class="dsa-chip prefix">DSA: Prefix Sum</span>
+        </div>
+        <div class="learn-panel">
+            <div class="learn-toggle" onclick="toggleLearn(this)">
+                <span>&#x1F4D6; How It Works — Prefix Sum / Aggregation</span>
+                <span class="learn-arrow">&#x25BC;</span>
+            </div>
+            <div class="learn-content">
+                <div class="learn-section">
+                    <h4>What is Prefix Sum?</h4>
+                    <p>Pre-compute running totals so range queries become O(1). Instead of summing orders every time the dashboard loads, we maintain aggregates.</p>
+                    <div class="learn-visual">
+                        <pre>
+  Orders:     [120, 85, 200, 150, 90]
+  Prefix Sum: [120, 205, 405, 555, 645]
+
+  "Total orders for day 2-4?"
+  Without prefix: 85 + 200 + 150 = O(n)
+  With prefix: prefixSum[4] - prefixSum[1] = 555 - 120 = 435 = O(1)</pre>
+                    </div>
+                </div>
+                <div class="learn-section">
+                    <h4>Dashboard Aggregations</h4>
+                    <pre class="code-block">
+// Total Revenue — single pass O(n)
+const totalRevenue = orders.reduce(
+    (sum, o) => sum + o.total, 0
+);
+
+// Orders by Restaurant — HashMap aggregation O(n)
+const byRestaurant = {};
+orders.forEach(o => {
+    byRestaurant[o.restaurantName] =
+        (byRestaurant[o.restaurantName] || 0) + 1;
+});
+
+// State Breakdown — O(n) with counter map
+const stateBreakdown = {};
+ORDER_STATES.forEach(s => {
+    stateBreakdown[s] = orders.filter(
+        o => o.state === s
+    ).length;
+});</pre>
+                </div>
+            </div>
+        </div>
+        <div id="analyticsResult" class="analytics-result"></div>
+    </div>
+
+    <!-- DSA MAP MODULE -->
+    <div id="mod-dsamap" class="module">
+        <div class="module-header">
+            <div>
+                <h2>DSA Concept Map</h2>
+                <p class="module-desc">Every algorithm used in this project mapped to its real-world use case</p>
+            </div>
+        </div>
+        <div id="dsaMapResult" class="dsamap-result"></div>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

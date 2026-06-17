@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Delivery — DSA-Powered Food Dispatch System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-brand">
+            <span class="brand-icon">&#x1F680;</span>
+            <span>SmartDelivery</span>
+        </a>
+        <div class="nav-links">
+            <a href="#modules">Modules</a>
+            <a href="#dsa">DSA Map</a>
+            <a href="#architecture">Architecture</a>
+            <a href="/app" class="nav-cta">Launch Dashboard</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-badge">Full-Stack + DSA Project</div>
+        <h1>Not Just a <span class="text-gradient">Zomato Clone.</span><br>The Brain Behind It.</h1>
+        <p class="hero-sub">A food delivery system that implements <strong>Trie-based search</strong>, <strong>Heap-based rider dispatch</strong>, <strong>Dijkstra's route optimization</strong>, <strong>Greedy delivery planning</strong>, and <strong>Queue-based order processing</strong> — real Computer Science, not just CRUD.</p>
+        <div class="hero-actions">
+            <a href="/app" class="btn btn-primary">Explore Live Dashboard</a>
+            <a href="#modules" class="btn btn-outline">See All Modules</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><span class="stat-num" data-target="8">0</span><span class="stat-label">DSA Algorithms</span></div>
+            <div class="stat"><span class="stat-num" data-target="11">0</span><span class="stat-label">Modules Built</span></div>
+            <div class="stat"><span class="stat-num" data-target="15">0</span><span class="stat-label">Restaurants</span></div>
+            <div class="stat"><span class="stat-num" data-target="8">0</span><span class="stat-label">Riders</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- Why This Project -->
+<section class="why-section">
+    <div class="container">
+        <div class="compare-grid">
+            <div class="compare-card bad">
+                <div class="compare-header">What Most Students Build</div>
+                <ul>
+                    <li>Login / Register forms</li>
+                    <li>Add Restaurant CRUD</li>
+                    <li>Order Food (basic form submit)</li>
+                    <li>View Orders list</li>
+                </ul>
+                <div class="compare-verdict">Just CRUD. Interviewer gets bored.</div>
+            </div>
+            <div class="compare-card good">
+                <div class="compare-header">What This Project Demonstrates</div>
+                <ul>
+                    <li>Trie-based autocomplete search</li>
+                    <li>Min Heap rider assignment engine</li>
+                    <li>Dijkstra's shortest route optimization</li>
+                    <li>Greedy multi-delivery optimization</li>
+                    <li>Queue-based order state machine</li>
+                    <li>HashMap recommendation engine</li>
+                    <li>Max Heap trending rankings</li>
+                    <li>Real system design patterns</li>
+                </ul>
+                <div class="compare-verdict">Actual Computer Science. Interviewer impressed.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modules / Phases -->
+<section id="modules" class="modules-section">
+    <div class="container">
+        <h2 class="section-title">11 Modules. <span class="text-gradient">Phase by Phase.</span></h2>
+        <p class="section-sub">Each module teaches a real engineering concept used by Zomato, Swiggy, and Uber</p>
+
+        <div class="modules-grid">
+            <div class="module-card" data-phase="1">
+                <div class="module-phase">Phase 1</div>
+                <div class="module-icon">&#x1F4E6;</div>
+                <h3>Basic CRUD</h3>
+                <p>Users, Restaurants, Menu, Orders — the foundation</p>
+                <div class="module-tech">
+                    <span>React</span><span>NodeJS</span><span>PostgreSQL</span>
+                </div>
+                <div class="module-dsa">DSA: None (Foundation)</div>
+            </div>
+
+            <div class="module-card" data-phase="2">
+                <div class="module-phase">Phase 2</div>
+                <div class="module-icon">&#x1F504;</div>
+                <h3>Order State Machine</h3>
+                <p>Placed → Accepted → Preparing → Picked Up → Delivered</p>
+                <div class="module-tech">
+                    <span>State Machine</span><span>WebSocket</span>
+                </div>
+                <div class="module-dsa">DSA: Queue (FIFO)</div>
+            </div>
+
+            <div class="module-card" data-phase="3">
+                <div class="module-phase">Phase 3</div>
+                <div class="module-icon">&#x1F50D;</div>
+                <h3>Restaurant Search</h3>
+                <p>Type "Piz" → Pizza Hut, Pizza Express in O(L) time</p>
+                <div class="module-tech">
+                    <span>Autocomplete</span><span>Prefix Search</span>
+                </div>
+                <div class="module-dsa">DSA: Trie</div>
+            </div>
+
+            <div class="module-card highlight" data-phase="4">
+                <div class="module-phase">Phase 4</div>
+                <div class="module-icon">&#x1F6F5;</div>
+                <h3>Rider Assignment</h3>
+                <p>Find nearest available rider instantly using Min Heap</p>
+                <div class="module-tech">
+                    <span>Priority Queue</span><span>Geolocation</span>
+                </div>
+                <div class="module-dsa">DSA: Min Heap</div>
+            </div>
+
+            <div class="module-card highlight" data-phase="5">
+                <div class="module-phase">Phase 5</div>
+                <div class="module-icon">&#x1F5FA;&#xFE0F;</div>
+                <h3>Route Planning</h3>
+                <p>Shortest path from restaurant to customer through city graph</p>
+                <div class="module-tech">
+                    <span>Weighted Graph</span><span>Navigation</span>
+                </div>
+                <div class="module-dsa">DSA: Dijkstra's Algorithm</div>
+            </div>
+
+            <div class="module-card" data-phase="6">
+                <div class="module-phase">Phase 6</div>
+                <div class="module-icon">&#x23F1;&#xFE0F;</div>
+                <h3>ETA Prediction</h3>
+                <p>Prep time + Route time + Traffic delay = Accurate ETA</p>
+                <div class="module-tech">
+                    <span>Graph Output</span><span>Weighted Sum</span>
+                </div>
+                <div class="module-dsa">DSA: Graph + Calculation</div>
+            </div>
+
+            <div class="module-card" data-phase="7">
+                <div class="module-phase">Phase 7</div>
+                <div class="module-icon">&#x2B50;</div>
+                <h3>Recommendations</h3>
+                <p>Track order frequency, suggest similar restaurants</p>
+                <div class="module-tech">
+                    <span>Content-Based</span><span>Frequency Analysis</span>
+                </div>
+                <div class="module-dsa">DSA: HashMap + Graph</div>
+            </div>
+
+            <div class="module-card" data-phase="8">
+                <div class="module-phase">Phase 8</div>
+                <div class="module-icon">&#x1F525;</div>
+                <h3>Trending Restaurants</h3>
+                <p>Top-K restaurants by order count using Max Heap</p>
+                <div class="module-tech">
+                    <span>Top-K</span><span>Rankings</span>
+                </div>
+                <div class="module-dsa">DSA: Max Heap</div>
+            </div>
+
+            <div class="module-card highlight" data-phase="9">
+                <div class="module-phase">Phase 9</div>
+                <div class="module-icon">&#x1F4E6;</div>
+                <h3>Multi-Order Delivery</h3>
+                <p>Optimize delivery sequence — nearest customer first</p>
+                <div class="module-tech">
+                    <span>Logistics</span><span>Optimization</span>
+                </div>
+                <div class="module-dsa">DSA: Greedy Algorithm</div>
+            </div>
+
+            <div class="module-card" data-phase="10">
+                <div class="module-phase">Phase 10</div>
+                <div class="module-icon">&#x1F4CD;</div>
+                <h3>Live Tracking</h3>
+                <p>Real-time order status with WebSocket updates</p>
+                <div class="module-tech">
+                    <span>WebSocket</span><span>Real-time</span>
+                </div>
+                <div class="module-dsa">DSA: Event Queue</div>
+            </div>
+
+            <div class="module-card" data-phase="11">
+                <div class="module-phase">Phase 11</div>
+                <div class="module-icon">&#x1F4CA;</div>
+                <h3>Admin Analytics</h3>
+                <p>Orders, Revenue, Active Riders, Avg Delivery Time</p>
+                <div class="module-tech">
+                    <span>Dashboard</span><span>Aggregation</span>
+                </div>
+                <div class="module-dsa">DSA: Prefix Sum</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DSA Map -->
+<section id="dsa" class="dsa-section">
+    <div class="container">
+        <h2 class="section-title">DSA <span class="text-gradient">Concept Map</span></h2>
+        <p class="section-sub">Every data structure mapped to a real-world use case</p>
+
+        <div class="dsa-table-wrap">
+            <table class="dsa-table">
+                <thead>
+                    <tr>
+                        <th>Module</th>
+                        <th>Real Concept</th>
+                        <th>DSA Used</th>
+                        <th>Time Complexity</th>
+                        <th>Why This DSA?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Search</strong></td>
+                        <td>Autocomplete</td>
+                        <td><span class="dsa-badge trie">Trie</span></td>
+                        <td>O(L)</td>
+                        <td>Prefix-based character tree — O(word length) vs O(n) scanning</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rider Assignment</strong></td>
+                        <td>Dispatch</td>
+                        <td><span class="dsa-badge heap">Min Heap</span></td>
+                        <td>O(log n)</td>
+                        <td>Instantly get nearest rider — no need to sort entire list</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Route Planning</strong></td>
+                        <td>Navigation</td>
+                        <td><span class="dsa-badge graph">Dijkstra</span></td>
+                        <td>O((V+E) log V)</td>
+                        <td>Weighted graph — finds shortest path considering road distances</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Recommendations</strong></td>
+                        <td>Personalization</td>
+                        <td><span class="dsa-badge hash">HashMap</span></td>
+                        <td>O(n)</td>
+                        <td>Frequency counting in O(1) per lookup — fast aggregation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Trending</strong></td>
+                        <td>Top-K Rankings</td>
+                        <td><span class="dsa-badge heap">Max Heap</span></td>
+                        <td>O(n log n)</td>
+                        <td>Extract top restaurants without full sort</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Order Processing</strong></td>
+                        <td>FIFO Workflow</td>
+                        <td><span class="dsa-badge queue">Queue</span></td>
+                        <td>O(1)</td>
+                        <td>First order in = first order processed. Classic FIFO</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Multi Delivery</strong></td>
+                        <td>Route Optimization</td>
+                        <td><span class="dsa-badge greedy">Greedy</span></td>
+                        <td>O(n²)</td>
+                        <td>At each step, pick nearest — local optimal = good global result</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Analytics</strong></td>
+                        <td>Reporting</td>
+                        <td><span class="dsa-badge prefix">Prefix Sum</span></td>
+                        <td>O(n)</td>
+                        <td>Pre-compute aggregates for instant dashboard queries</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Architecture -->
+<section id="architecture" class="arch-section">
+    <div class="container">
+        <h2 class="section-title">System <span class="text-gradient">Architecture</span></h2>
+        <div class="arch-diagram">
+            <div class="arch-layer">
+                <div class="arch-label">Frontend</div>
+                <div class="arch-boxes">
+                    <div class="arch-box">HTML/CSS/JS</div>
+                    <div class="arch-box">Interactive Dashboard</div>
+                    <div class="arch-box">Algorithm Visualizer</div>
+                </div>
+            </div>
+            <div class="arch-arrow">&#x2193;</div>
+            <div class="arch-layer">
+                <div class="arch-label">Backend (Node.js + Express)</div>
+                <div class="arch-boxes">
+                    <div class="arch-box">REST APIs</div>
+                    <div class="arch-box">Order Engine</div>
+                    <div class="arch-box">Auth System</div>
+                </div>
+            </div>
+            <div class="arch-arrow">&#x2193;</div>
+            <div class="arch-layer">
+                <div class="arch-label">Algorithms Layer</div>
+                <div class="arch-boxes">
+                    <div class="arch-box accent">Trie</div>
+                    <div class="arch-box accent">Heap</div>
+                    <div class="arch-box accent">Graph</div>
+                    <div class="arch-box accent">Queue</div>
+                    <div class="arch-box accent">Greedy</div>
+                    <div class="arch-box accent">HashMap</div>
+                </div>
+            </div>
+            <div class="arch-arrow">&#x2193;</div>
+            <div class="arch-layer">
+                <div class="arch-label">Data Layer</div>
+                <div class="arch-boxes">
+                    <div class="arch-box">15 Restaurants</div>
+                    <div class="arch-box">51 Menu Items</div>
+                    <div class="arch-box">8 Riders</div>
+                    <div class="arch-box">12-Node City Graph</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Interview Ready -->
+<section class="interview-section">
+    <div class="container">
+        <h2 class="section-title">Interview <span class="text-gradient">Ready Answers</span></h2>
+        <p class="section-sub">How to explain each module in a placement interview</p>
+        <div class="interview-grid">
+            <div class="interview-card">
+                <div class="q">Q: "Where did you use DSA in your project?"</div>
+                <div class="a">"I built a Smart Delivery Dispatch System where I implemented Trie-based search for O(L) autocomplete, Heap-based rider assignment for nearest dispatch, Graph + Dijkstra for shortest route optimization, Greedy delivery sequence optimization, Queue-based order processing, and HashMap recommendation engine."</div>
+            </div>
+            <div class="interview-card">
+                <div class="q">Q: "Why did you use a Trie instead of just filtering an array?"</div>
+                <div class="a">"Array filter is O(n) — scans every restaurant. Trie is O(L) where L is the prefix length. With 10,000 restaurants, Trie completes in 3-4 steps while array scans all 10,000. The Trie also naturally handles prefix matching without regex."</div>
+            </div>
+            <div class="interview-card">
+                <div class="q">Q: "How does your rider assignment work?"</div>
+                <div class="a">"I calculate Haversine distance from each available rider to the restaurant, insert into a Min Heap, then extractMin gives the nearest rider in O(log n). This is exactly what Swiggy/Uber do — priority queue based dispatch."</div>
+            </div>
+            <div class="interview-card">
+                <div class="q">Q: "Explain your route optimization."</div>
+                <div class="a">"The city is modeled as a weighted graph — nodes are locations, edges are roads with distance weights. I run Dijkstra's algorithm to find the shortest path from restaurant to customer. For multi-delivery, I use a Greedy approach — deliver to nearest customer first at each step."</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Explore?</h2>
+        <p>Launch the interactive dashboard to see every algorithm in action with step-by-step visualization</p>
+        <a href="/app" class="btn btn-primary btn-lg">Launch Dashboard</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <p>Built by <strong>Priya Yadav</strong> | Smart Food Delivery & Dispatch System</p>
+        <p class="footer-sub">A project designed to help B.Tech students learn Full-Stack Development + DSA together</p>
+        <div class="footer-tech">
+            <span>Node.js</span><span>Express</span><span>Trie</span><span>Heap</span><span>Dijkstra</span><span>Greedy</span><span>Queue</span><span>HashMap</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Counter animation
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = +el.dataset.target;
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 30));
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) { current = target; clearInterval(timer); }
+            el.textContent = current;
+        }, 40);
+        observer.unobserve(el);
+    });
+});
+document.querySelectorAll('.stat-num').forEach(el => observer.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+});
+
+// Module card hover effect
+document.querySelectorAll('.module-card').forEach(card => {
+    card.addEventListener('mouseenter', () => card.style.transform = 'translateY(-8px)');
+    card.addEventListener('mouseleave', () => card.style.transform = '');
+});
+</script>
+
+</body>
+</html>

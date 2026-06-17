@@ -3,418 +3,280 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Delivery — DSA-Powered Food Dispatch System</title>
+    <title>SmartDelivery — Food Delivery | Gurgaon</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tips.css">
 </head>
 <body>
 
-<!-- Navbar -->
-<nav class="navbar">
-    <div class="nav-container">
-        <a href="/" class="nav-brand">
-            <span class="brand-icon">&#x1F680;</span>
-            <span>SmartDelivery</span>
-        </a>
-        <div class="nav-links">
-            <a href="#modules">Modules</a>
-            <a href="#dsa">DSA Map</a>
-            <a href="#architecture">Architecture</a>
-            <a href="/app" class="nav-cta">Launch Dashboard</a>
+<!-- Hero Section with Search -->
+<section class="hero" style="position:relative;">
+    <button class="code-tip-btn" data-tip="hp-hero-tip" style="z-index:5;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="code-tip" id="hp-hero-tip" style="z-index:10;">
+        <div class="code-tip-header"><span>Hero + Search — HTML / CSS</span><button class="code-tip-close" onclick="this.closest('.code-tip').classList.remove('show')">&times;</button></div>
+        <div class="code-tip-body">
+            <div class="code-tip-item"><strong>Full-Screen Hero Image</strong><p><code>background: url(...) center/cover</code> fills the section. <code>height: 420px</code> sets fixed height. The overlay uses <code>linear-gradient</code> for the dark tint so white text is readable.</p></div>
+            <div class="code-tip-item"><strong>Overlay Technique</strong><p>A div with <code>position: absolute; inset: 0</code> covers the entire hero. <code>inset: 0</code> is shorthand for <code>top:0; right:0; bottom:0; left:0</code>.</p></div>
+            <div class="code-tip-item"><strong>Search Box</strong><p><code>display: flex</code> puts location picker and search input side by side. <code>max-width: 680px</code> keeps it centered. <code>border-radius: 12px; box-shadow</code> gives the floating card effect.</p></div>
+            <div class="code-tip-item"><strong>Location Dropdown</strong><p>A native <code>&lt;select&gt;</code> element styled with <code>border: none; appearance: auto</code>. JS listens for <code>change</code> event to update city name across the page.</p></div>
+        </div>
+    </div>
+    <div class="hero-overlay"></div>
+    <nav class="hero-nav">
+        <a href="/" class="hero-logo">SmartDelivery</a>
+        <div class="hero-nav-links">
+            <a href="/admin">Admin</a>
+            <a href="/signin" class="btn-signin">Sign In</a>
+            <a href="/signup" class="btn-signup">Sign Up</a>
+        </div>
+    </nav>
+    <div class="hero-content">
+        <h1>SmartDelivery</h1>
+        <p class="hero-tagline">Discover the best food & drinks in <strong id="cityName">Gurgaon</strong></p>
+        <div class="hero-search-box">
+            <div class="location-picker" id="locationPicker">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF642D" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <select id="locationSelect">
+                    <option value="gurgaon">Gurgaon</option>
+                    <option value="delhi">New Delhi</option>
+                    <option value="noida">Noida</option>
+                    <option value="mumbai">Mumbai</option>
+                    <option value="bangalore">Bangalore</option>
+                    <option value="hyderabad">Hyderabad</option>
+                    <option value="pune">Pune</option>
+                    <option value="chennai">Chennai</option>
+                </select>
+            </div>
+            <div class="search-divider"></div>
+            <div class="search-input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" id="heroSearch" placeholder="Search for restaurant, cuisine or a dish" autocomplete="off">
+                <div class="search-dropdown" id="heroSearchDropdown"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sticky Navbar (shows on scroll) -->
+<nav class="sticky-nav" id="stickyNav" style="position:fixed;">
+    <button class="code-tip-btn code-tip-btn-nav" data-tip="hp-sticky-tip" style="bottom:auto;top:16px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="code-tip code-tip-nav" id="hp-sticky-tip">
+        <div class="code-tip-header"><span>Sticky Navbar — CSS / JS</span><button class="code-tip-close" onclick="this.closest('.code-tip').classList.remove('show')">&times;</button></div>
+        <div class="code-tip-body">
+            <div class="code-tip-item"><strong>Show/Hide on Scroll</strong><p><code>position: fixed; top: 0; transform: translateY(-100%)</code> hides the nav above the viewport. When user scrolls past the hero, JS adds class <code>.show</code> which sets <code>transform: translateY(0)</code>.</p></div>
+            <div class="code-tip-item"><strong>Scroll Detection (JS)</strong><p><code>window.addEventListener('scroll', () => { if (scrollY > hero.offsetHeight) nav.classList.add('show') })</code> — Checks scroll position against hero height on every scroll event.</p></div>
+            <div class="code-tip-item"><strong>Smooth Transition</strong><p><code>transition: transform 0.3s</code> makes the navbar slide down smoothly instead of appearing instantly. The <code>box-shadow</code> adds depth when it's visible.</p></div>
+        </div>
+    </div>
+    <div class="sticky-inner">
+        <a href="/" class="sticky-logo">SmartDelivery</a>
+        <div class="sticky-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF642D" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="stickyCity">Gurgaon</span>
+        </div>
+        <div class="sticky-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="stickySearchInput" placeholder="Search for restaurant, cuisine or a dish" autocomplete="off">
+            <div class="search-dropdown" id="stickySearchDropdown"></div>
+        </div>
+        <div class="sticky-actions">
+            <a href="/admin" class="sticky-link">Admin</a>
+            <a href="/signin" class="sticky-link">Sign In</a>
+            <a href="/signup" class="sticky-link btn-sm">Sign Up</a>
         </div>
     </div>
 </nav>
 
-<!-- Hero -->
-<section class="hero">
-    <div class="hero-container">
-        <div class="hero-badge">Full-Stack + DSA Project</div>
-        <h1>Not Just a <span class="text-gradient">Zomato Clone.</span><br>The Brain Behind It.</h1>
-        <p class="hero-sub">A food delivery system that implements <strong>Trie-based search</strong>, <strong>Heap-based rider dispatch</strong>, <strong>Dijkstra's route optimization</strong>, <strong>Greedy delivery planning</strong>, and <strong>Queue-based order processing</strong> — real Computer Science, not just CRUD.</p>
-        <div class="hero-actions">
-            <a href="/app" class="btn btn-primary">Explore Live Dashboard</a>
-            <a href="#modules" class="btn btn-outline">See All Modules</a>
+<!-- Category Filters -->
+<section class="categories-section" id="categories" style="position:relative;">
+    <button class="code-tip-btn" data-tip="hp-cat-tip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="code-tip" id="hp-cat-tip">
+        <div class="code-tip-header"><span>Category Pills — CSS / JS</span><button class="code-tip-close" onclick="this.closest('.code-tip').classList.remove('show')">&times;</button></div>
+        <div class="code-tip-body">
+            <div class="code-tip-item"><strong>Horizontal Scroll</strong><p><code>display: flex; overflow-x: auto; scrollbar-width: none</code> — Makes a scrollable row with hidden scrollbar. <code>gap: 24px</code> handles spacing between pills.</p></div>
+            <div class="code-tip-item"><strong>Circular Image</strong><p><code>width: 72px; height: 72px; border-radius: 50%; overflow: hidden</code> creates the circle. <code>object-fit: cover</code> on the <code>&lt;img&gt;</code> prevents distortion.</p></div>
+            <div class="code-tip-item"><strong>Active State (JS)</strong><p>Each pill is a <code>&lt;button&gt;</code> with <code>data-filter="pizza"</code>. On click, JS removes <code>.active</code> from all pills and adds it to the clicked one. Then filters the restaurant grid.</p></div>
         </div>
-        <div class="hero-stats">
-            <div class="stat"><span class="stat-num" data-target="8">0</span><span class="stat-label">DSA Algorithms</span></div>
-            <div class="stat"><span class="stat-num" data-target="11">0</span><span class="stat-label">Modules Built</span></div>
-            <div class="stat"><span class="stat-num" data-target="15">0</span><span class="stat-label">Restaurants</span></div>
-            <div class="stat"><span class="stat-num" data-target="8">0</span><span class="stat-label">Riders</span></div>
+    </div>
+    <div class="container">
+        <h2 class="section-heading">What's on your mind?</h2>
+        <div class="categories-scroll">
+            <button class="cat-pill active" data-filter="all">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=160&h=160&fit=crop" alt="All"></div>
+                <span>All</span>
+            </button>
+            <button class="cat-pill" data-filter="pizza">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=160&h=160&fit=crop" alt="Pizza"></div>
+                <span>Pizza</span>
+            </button>
+            <button class="cat-pill" data-filter="biryani">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=160&h=160&fit=crop" alt="Biryani"></div>
+                <span>Biryani</span>
+            </button>
+            <button class="cat-pill" data-filter="burger">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=160&h=160&fit=crop" alt="Burger"></div>
+                <span>Burger</span>
+            </button>
+            <button class="cat-pill" data-filter="chinese">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?w=160&h=160&fit=crop" alt="Chinese"></div>
+                <span>Chinese</span>
+            </button>
+            <button class="cat-pill" data-filter="indian">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=160&h=160&fit=crop" alt="North Indian"></div>
+                <span>North Indian</span>
+            </button>
+            <button class="cat-pill" data-filter="dosa">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=160&h=160&fit=crop" alt="South Indian"></div>
+                <span>South Indian</span>
+            </button>
+            <button class="cat-pill" data-filter="pasta">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=160&h=160&fit=crop" alt="Pasta"></div>
+                <span>Pasta</span>
+            </button>
+            <button class="cat-pill" data-filter="momos">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=160&h=160&fit=crop" alt="Momos"></div>
+                <span>Momos</span>
+            </button>
+            <button class="cat-pill" data-filter="rolls">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=160&h=160&fit=crop" alt="Rolls"></div>
+                <span>Rolls</span>
+            </button>
+            <button class="cat-pill" data-filter="icecream">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=160&h=160&fit=crop" alt="Ice Cream"></div>
+                <span>Ice Cream</span>
+            </button>
+            <button class="cat-pill" data-filter="sushi">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=160&h=160&fit=crop" alt="Sushi"></div>
+                <span>Sushi</span>
+            </button>
+            <button class="cat-pill" data-filter="punjabi">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?w=160&h=160&fit=crop" alt="Punjabi"></div>
+                <span>Punjabi</span>
+            </button>
+            <button class="cat-pill" data-filter="cafe">
+                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=160&h=160&fit=crop" alt="Cafe"></div>
+                <span>Cafe</span>
+            </button>
         </div>
     </div>
 </section>
 
-<!-- Why This Project -->
-<section class="why-section">
+<!-- Trending / Popular -->
+<section class="section" id="trending">
     <div class="container">
-        <div class="compare-grid">
-            <div class="compare-card bad">
-                <div class="compare-header">What Most Students Build</div>
-                <ul>
-                    <li>Login / Register forms</li>
-                    <li>Add Restaurant CRUD</li>
-                    <li>Order Food (basic form submit)</li>
-                    <li>View Orders list</li>
-                </ul>
-                <div class="compare-verdict">Just CRUD. Interviewer gets bored.</div>
-            </div>
-            <div class="compare-card good">
-                <div class="compare-header">What This Project Demonstrates</div>
-                <ul>
-                    <li>Trie-based autocomplete search</li>
-                    <li>Min Heap rider assignment engine</li>
-                    <li>Dijkstra's shortest route optimization</li>
-                    <li>Greedy multi-delivery optimization</li>
-                    <li>Queue-based order state machine</li>
-                    <li>HashMap recommendation engine</li>
-                    <li>Max Heap trending rankings</li>
-                    <li>Real system design patterns</li>
-                </ul>
-                <div class="compare-verdict">Actual Computer Science. Interviewer impressed.</div>
-            </div>
-        </div>
+        <h2 class="section-heading">Popular Restaurants</h2>
+        <p class="section-sub">Top picks for you based on order trends</p>
+        <div class="restaurant-grid" id="trendingGrid"></div>
     </div>
 </section>
 
-<!-- Modules / Phases -->
-<section id="modules" class="modules-section">
+<!-- Delivery Restaurants -->
+<section class="section section-gray" id="allRestaurants" style="position:relative;">
+    <button class="code-tip-btn" data-tip="hp-grid-tip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="code-tip" id="hp-grid-tip">
+        <div class="code-tip-header"><span>Restaurant Grid + Sort — CSS / JS</span><button class="code-tip-close" onclick="this.closest('.code-tip').classList.remove('show')">&times;</button></div>
+        <div class="code-tip-body">
+            <div class="code-tip-item"><strong>CSS Grid (Auto-Responsive)</strong><p><code>grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))</code> — Automatically creates as many columns as fit. Each card is minimum 280px. No media queries needed for the grid.</p></div>
+            <div class="code-tip-item"><strong>Card Hover Effect</strong><p><code>transition: all 0.25s</code> on the card, then <code>:hover { transform: translateY(-4px); box-shadow: ... }</code> — Lifts the card slightly on hover for a tactile feel.</p></div>
+            <div class="code-tip-item"><strong>Sort Buttons (JS)</strong><p>Each button has <code>data-sort="rating"</code>. JS reads this and sorts with <code>[...array].sort((a,b) => b.rating - a.rating)</code>. Spread <code>[...]</code> copies the array so original isn't mutated.</p></div>
+            <div class="code-tip-item"><strong>fetch() + Dynamic HTML</strong><p><code>fetch('/api/restaurants')</code> gets JSON data. JS builds card HTML with template literals and <code>appendChild()</code>. Images come from an object map: <code>foodImages[r.image]</code>.</p></div>
+        </div>
+    </div>
     <div class="container">
-        <h2 class="section-title">11 Modules. <span class="text-gradient">Phase by Phase.</span></h2>
-        <p class="section-sub">Each module teaches a real engineering concept used by Zomato, Swiggy, and Uber</p>
-
-        <div class="modules-grid">
-            <div class="module-card" data-phase="1">
-                <div class="module-phase">Phase 1</div>
-                <div class="module-icon">&#x1F4E6;</div>
-                <h3>Basic CRUD</h3>
-                <p>Users, Restaurants, Menu, Orders — the foundation</p>
-                <div class="module-tech">
-                    <span>React</span><span>NodeJS</span><span>PostgreSQL</span>
-                </div>
-                <div class="module-dsa">DSA: None (Foundation)</div>
+        <div class="section-top">
+            <div>
+                <h2 class="section-heading">Delivery Restaurants in <span id="sectionCity">Gurgaon</span></h2>
+                <p class="section-sub" id="restaurantCount"></p>
             </div>
-
-            <div class="module-card" data-phase="2">
-                <div class="module-phase">Phase 2</div>
-                <div class="module-icon">&#x1F504;</div>
-                <h3>Order State Machine</h3>
-                <p>Placed → Accepted → Preparing → Picked Up → Delivered</p>
-                <div class="module-tech">
-                    <span>State Machine</span><span>WebSocket</span>
-                </div>
-                <div class="module-dsa">DSA: Queue (FIFO)</div>
-            </div>
-
-            <div class="module-card" data-phase="3">
-                <div class="module-phase">Phase 3</div>
-                <div class="module-icon">&#x1F50D;</div>
-                <h3>Restaurant Search</h3>
-                <p>Type "Piz" → Pizza Hut, Pizza Express in O(L) time</p>
-                <div class="module-tech">
-                    <span>Autocomplete</span><span>Prefix Search</span>
-                </div>
-                <div class="module-dsa">DSA: Trie</div>
-            </div>
-
-            <div class="module-card highlight" data-phase="4">
-                <div class="module-phase">Phase 4</div>
-                <div class="module-icon">&#x1F6F5;</div>
-                <h3>Rider Assignment</h3>
-                <p>Find nearest available rider instantly using Min Heap</p>
-                <div class="module-tech">
-                    <span>Priority Queue</span><span>Geolocation</span>
-                </div>
-                <div class="module-dsa">DSA: Min Heap</div>
-            </div>
-
-            <div class="module-card highlight" data-phase="5">
-                <div class="module-phase">Phase 5</div>
-                <div class="module-icon">&#x1F5FA;&#xFE0F;</div>
-                <h3>Route Planning</h3>
-                <p>Shortest path from restaurant to customer through city graph</p>
-                <div class="module-tech">
-                    <span>Weighted Graph</span><span>Navigation</span>
-                </div>
-                <div class="module-dsa">DSA: Dijkstra's Algorithm</div>
-            </div>
-
-            <div class="module-card" data-phase="6">
-                <div class="module-phase">Phase 6</div>
-                <div class="module-icon">&#x23F1;&#xFE0F;</div>
-                <h3>ETA Prediction</h3>
-                <p>Prep time + Route time + Traffic delay = Accurate ETA</p>
-                <div class="module-tech">
-                    <span>Graph Output</span><span>Weighted Sum</span>
-                </div>
-                <div class="module-dsa">DSA: Graph + Calculation</div>
-            </div>
-
-            <div class="module-card" data-phase="7">
-                <div class="module-phase">Phase 7</div>
-                <div class="module-icon">&#x2B50;</div>
-                <h3>Recommendations</h3>
-                <p>Track order frequency, suggest similar restaurants</p>
-                <div class="module-tech">
-                    <span>Content-Based</span><span>Frequency Analysis</span>
-                </div>
-                <div class="module-dsa">DSA: HashMap + Graph</div>
-            </div>
-
-            <div class="module-card" data-phase="8">
-                <div class="module-phase">Phase 8</div>
-                <div class="module-icon">&#x1F525;</div>
-                <h3>Trending Restaurants</h3>
-                <p>Top-K restaurants by order count using Max Heap</p>
-                <div class="module-tech">
-                    <span>Top-K</span><span>Rankings</span>
-                </div>
-                <div class="module-dsa">DSA: Max Heap</div>
-            </div>
-
-            <div class="module-card highlight" data-phase="9">
-                <div class="module-phase">Phase 9</div>
-                <div class="module-icon">&#x1F4E6;</div>
-                <h3>Multi-Order Delivery</h3>
-                <p>Optimize delivery sequence — nearest customer first</p>
-                <div class="module-tech">
-                    <span>Logistics</span><span>Optimization</span>
-                </div>
-                <div class="module-dsa">DSA: Greedy Algorithm</div>
-            </div>
-
-            <div class="module-card" data-phase="10">
-                <div class="module-phase">Phase 10</div>
-                <div class="module-icon">&#x1F4CD;</div>
-                <h3>Live Tracking</h3>
-                <p>Real-time order status with WebSocket updates</p>
-                <div class="module-tech">
-                    <span>WebSocket</span><span>Real-time</span>
-                </div>
-                <div class="module-dsa">DSA: Event Queue</div>
-            </div>
-
-            <div class="module-card" data-phase="11">
-                <div class="module-phase">Phase 11</div>
-                <div class="module-icon">&#x1F4CA;</div>
-                <h3>Admin Analytics</h3>
-                <p>Orders, Revenue, Active Riders, Avg Delivery Time</p>
-                <div class="module-tech">
-                    <span>Dashboard</span><span>Aggregation</span>
-                </div>
-                <div class="module-dsa">DSA: Prefix Sum</div>
+            <div class="filter-row">
+                <button class="filter-btn active" data-sort="rating">Rating</button>
+                <button class="filter-btn" data-sort="time">Delivery Time</button>
+                <button class="filter-btn" data-sort="orders">Popularity</button>
             </div>
         </div>
+        <div class="restaurant-grid" id="allGrid"></div>
     </div>
 </section>
 
-<!-- DSA Map -->
-<section id="dsa" class="dsa-section">
-    <div class="container">
-        <h2 class="section-title">DSA <span class="text-gradient">Concept Map</span></h2>
-        <p class="section-sub">Every data structure mapped to a real-world use case</p>
-
-        <div class="dsa-table-wrap">
-            <table class="dsa-table">
-                <thead>
-                    <tr>
-                        <th>Module</th>
-                        <th>Real Concept</th>
-                        <th>DSA Used</th>
-                        <th>Time Complexity</th>
-                        <th>Why This DSA?</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Search</strong></td>
-                        <td>Autocomplete</td>
-                        <td><span class="dsa-badge trie">Trie</span></td>
-                        <td>O(L)</td>
-                        <td>Prefix-based character tree — O(word length) vs O(n) scanning</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Rider Assignment</strong></td>
-                        <td>Dispatch</td>
-                        <td><span class="dsa-badge heap">Min Heap</span></td>
-                        <td>O(log n)</td>
-                        <td>Instantly get nearest rider — no need to sort entire list</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Route Planning</strong></td>
-                        <td>Navigation</td>
-                        <td><span class="dsa-badge graph">Dijkstra</span></td>
-                        <td>O((V+E) log V)</td>
-                        <td>Weighted graph — finds shortest path considering road distances</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Recommendations</strong></td>
-                        <td>Personalization</td>
-                        <td><span class="dsa-badge hash">HashMap</span></td>
-                        <td>O(n)</td>
-                        <td>Frequency counting in O(1) per lookup — fast aggregation</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Trending</strong></td>
-                        <td>Top-K Rankings</td>
-                        <td><span class="dsa-badge heap">Max Heap</span></td>
-                        <td>O(n log n)</td>
-                        <td>Extract top restaurants without full sort</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Order Processing</strong></td>
-                        <td>FIFO Workflow</td>
-                        <td><span class="dsa-badge queue">Queue</span></td>
-                        <td>O(1)</td>
-                        <td>First order in = first order processed. Classic FIFO</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Multi Delivery</strong></td>
-                        <td>Route Optimization</td>
-                        <td><span class="dsa-badge greedy">Greedy</span></td>
-                        <td>O(n²)</td>
-                        <td>At each step, pick nearest — local optimal = good global result</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Analytics</strong></td>
-                        <td>Reporting</td>
-                        <td><span class="dsa-badge prefix">Prefix Sum</span></td>
-                        <td>O(n)</td>
-                        <td>Pre-compute aggregates for instant dashboard queries</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</section>
-
-<!-- Architecture -->
-<section id="architecture" class="arch-section">
-    <div class="container">
-        <h2 class="section-title">System <span class="text-gradient">Architecture</span></h2>
-        <div class="arch-diagram">
-            <div class="arch-layer">
-                <div class="arch-label">Frontend</div>
-                <div class="arch-boxes">
-                    <div class="arch-box">HTML/CSS/JS</div>
-                    <div class="arch-box">Interactive Dashboard</div>
-                    <div class="arch-box">Algorithm Visualizer</div>
-                </div>
-            </div>
-            <div class="arch-arrow">&#x2193;</div>
-            <div class="arch-layer">
-                <div class="arch-label">Backend (Node.js + Express)</div>
-                <div class="arch-boxes">
-                    <div class="arch-box">REST APIs</div>
-                    <div class="arch-box">Order Engine</div>
-                    <div class="arch-box">Auth System</div>
-                </div>
-            </div>
-            <div class="arch-arrow">&#x2193;</div>
-            <div class="arch-layer">
-                <div class="arch-label">Algorithms Layer</div>
-                <div class="arch-boxes">
-                    <div class="arch-box accent">Trie</div>
-                    <div class="arch-box accent">Heap</div>
-                    <div class="arch-box accent">Graph</div>
-                    <div class="arch-box accent">Queue</div>
-                    <div class="arch-box accent">Greedy</div>
-                    <div class="arch-box accent">HashMap</div>
-                </div>
-            </div>
-            <div class="arch-arrow">&#x2193;</div>
-            <div class="arch-layer">
-                <div class="arch-label">Data Layer</div>
-                <div class="arch-boxes">
-                    <div class="arch-box">15 Restaurants</div>
-                    <div class="arch-box">51 Menu Items</div>
-                    <div class="arch-box">8 Riders</div>
-                    <div class="arch-box">12-Node City Graph</div>
-                </div>
+<!-- App Promo -->
+<section class="promo-section">
+    <div class="container promo-inner">
+        <div class="promo-text">
+            <h2>Get the SmartDelivery Experience</h2>
+            <p>Powered by real algorithms — Trie search, Heap-based dispatch, Dijkstra routing. Not just a food app, it's Computer Science in action.</p>
+            <div class="promo-btns">
+                <a href="/order" class="btn-primary">Order Food</a>
+                <a href="/admin" class="btn-outline">View Admin Dashboard</a>
             </div>
         </div>
-    </div>
-</section>
-
-<!-- Interview Ready -->
-<section class="interview-section">
-    <div class="container">
-        <h2 class="section-title">Interview <span class="text-gradient">Ready Answers</span></h2>
-        <p class="section-sub">How to explain each module in a placement interview</p>
-        <div class="interview-grid">
-            <div class="interview-card">
-                <div class="q">Q: "Where did you use DSA in your project?"</div>
-                <div class="a">"I built a Smart Delivery Dispatch System where I implemented Trie-based search for O(L) autocomplete, Heap-based rider assignment for nearest dispatch, Graph + Dijkstra for shortest route optimization, Greedy delivery sequence optimization, Queue-based order processing, and HashMap recommendation engine."</div>
+        <div class="promo-features">
+            <div class="promo-feat">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF642D" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <div><strong>Smart Search</strong><br><small>Trie-powered autocomplete</small></div>
             </div>
-            <div class="interview-card">
-                <div class="q">Q: "Why did you use a Trie instead of just filtering an array?"</div>
-                <div class="a">"Array filter is O(n) — scans every restaurant. Trie is O(L) where L is the prefix length. With 10,000 restaurants, Trie completes in 3-4 steps while array scans all 10,000. The Trie also naturally handles prefix matching without regex."</div>
+            <div class="promo-feat">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF642D" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                <div><strong>Fast Dispatch</strong><br><small>Nearest rider assignment</small></div>
             </div>
-            <div class="interview-card">
-                <div class="q">Q: "How does your rider assignment work?"</div>
-                <div class="a">"I calculate Haversine distance from each available rider to the restaurant, insert into a Min Heap, then extractMin gives the nearest rider in O(log n). This is exactly what Swiggy/Uber do — priority queue based dispatch."</div>
-            </div>
-            <div class="interview-card">
-                <div class="q">Q: "Explain your route optimization."</div>
-                <div class="a">"The city is modeled as a weighted graph — nodes are locations, edges are roads with distance weights. I run Dijkstra's algorithm to find the shortest path from restaurant to customer. For multi-delivery, I use a Greedy approach — deliver to nearest customer first at each step."</div>
+            <div class="promo-feat">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF642D" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div><strong>Best Route</strong><br><small>Dijkstra shortest path</small></div>
             </div>
         </div>
-    </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-    <div class="container">
-        <h2>Ready to Explore?</h2>
-        <p>Launch the interactive dashboard to see every algorithm in action with step-by-step visualization</p>
-        <a href="/app" class="btn btn-primary btn-lg">Launch Dashboard</a>
     </div>
 </section>
 
 <!-- Footer -->
-<footer class="footer">
+<footer class="footer" style="position:relative;">
+    <button class="code-tip-btn" data-tip="hp-footer-tip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="code-tip" id="hp-footer-tip">
+        <div class="code-tip-header"><span>Footer — CSS Grid</span><button class="code-tip-close" onclick="this.closest('.code-tip').classList.remove('show')">&times;</button></div>
+        <div class="code-tip-body">
+            <div class="code-tip-item"><strong>Grid Layout</strong><p><code>grid-template-columns: 2fr 1fr 1fr</code> — The brand column takes twice the space. <code>gap: 40px</code> handles spacing. On mobile, it becomes <code>1fr</code> (single column) via media query.</p></div>
+            <div class="code-tip-item"><strong>Border + Spacing</strong><p><code>border-top: 1px solid var(--border)</code> separates footer from content. <code>padding: 48px 0</code> gives breathing room. The bottom bar has its own <code>border-top</code>.</p></div>
+            <div class="code-tip-item"><strong>CSS Variables</strong><p><code>var(--orange)</code>, <code>var(--text-muted)</code> etc. are defined in <code>:root</code>. Change one value and it updates everywhere — DRY (Don't Repeat Yourself) principle.</p></div>
+        </div>
+    </div>
     <div class="container">
-        <p>Built by <strong>Priya Yadav</strong> | Smart Food Delivery & Dispatch System</p>
-        <p class="footer-sub">A project designed to help B.Tech students learn Full-Stack Development + DSA together</p>
-        <div class="footer-tech">
-            <span>Node.js</span><span>Express</span><span>Trie</span><span>Heap</span><span>Dijkstra</span><span>Greedy</span><span>Queue</span><span>HashMap</span>
+        <div class="footer-grid">
+            <div>
+                <h3 class="footer-brand">SmartDelivery</h3>
+                <p class="footer-tagline">A DSA-powered food delivery system</p>
+                <p class="footer-credit">Built by <strong>Priya Yadav</strong></p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="/order">Order Food</a>
+                <a href="/admin">Admin Dashboard</a>
+                <a href="/signin">Sign In</a>
+                <a href="/signup">Sign Up</a>
+            </div>
+            <div>
+                <h4>Tech Stack</h4>
+                <a href="/admin">Node.js + Express</a>
+                <a href="/admin">Trie, Heap, Dijkstra</a>
+                <a href="/admin">Greedy, Queue, HashMap</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>By Priya Yadav</p>
         </div>
     </div>
 </footer>
 
-<script>
-// Counter animation
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = +el.dataset.target;
-        let current = 0;
-        const step = Math.max(1, Math.floor(target / 30));
-        const timer = setInterval(() => {
-            current += step;
-            if (current >= target) { current = target; clearInterval(timer); }
-            el.textContent = current;
-        }, 40);
-        observer.unobserve(el);
-    });
-});
-document.querySelectorAll('.stat-num').forEach(el => observer.observe(el));
-
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-        e.preventDefault();
-        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
-    });
-});
-
-// Module card hover effect
-document.querySelectorAll('.module-card').forEach(card => {
-    card.addEventListener('mouseenter', () => card.style.transform = 'translateY(-8px)');
-    card.addEventListener('mouseleave', () => card.style.transform = '');
-});
-</script>
-
+<script src="tips.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

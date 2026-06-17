@@ -3,52 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartDelivery — Interactive Dashboard</title>
+    <title>SmartDelivery — Admin Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="tips.css">
 </head>
 <body>
 
 <!-- Top Bar -->
 <div class="topbar">
+    <button class="code-tip-btn" data-tip="topbar-tip" style="position:absolute;top:8px;right:8px;z-index:10;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="code-tip" id="topbar-tip" style="top:44px;right:8px;z-index:50;">
+        <div class="code-tip-header"><span>Topbar — HTML / CSS</span><button class="code-tip-close" onclick="this.closest('.code-tip').classList.remove('show')">&times;</button></div>
+        <div class="code-tip-body">
+            <div class="code-tip-item"><strong>Fixed Topbar</strong><p><code>position: fixed; top: 0; left: 0; width: 100%; z-index: 100</code> — Stays at the top when you scroll. Content below uses <code>padding-top</code> so it doesn't hide behind the topbar.</p></div>
+            <div class="code-tip-item"><strong>Flexbox Layout</strong><p><code>display: flex; align-items: center; gap: 20px</code> — Brand, search, and nav sit in a horizontal row. <code>justify-content: space-between</code> pushes them apart.</p></div>
+            <div class="code-tip-item"><strong>Search Dropdown</strong><p>The dropdown uses <code>position: absolute; top: 100%; width: 100%</code> inside a <code>position: relative</code> wrapper. This makes it appear right below the input. <code>z-index</code> keeps it above other content.</p></div>
+            <div class="code-tip-item"><strong>Nav Links</strong><p><code>display: flex; gap: 8px</code> for the link group. The "Sign Up" button uses a colored background with <code>border-radius: 8px</code> to stand out from plain text links.</p></div>
+        </div>
+    </div>
     <a href="/" class="topbar-brand">SmartDelivery</a>
     <div class="topbar-search">
-        <input type="text" id="searchInput" placeholder="Search restaurants, food... (Trie autocomplete)" autocomplete="off">
+        <input type="text" id="searchInput" placeholder="Search restaurants, food items..." autocomplete="off">
         <div id="searchDropdown" class="search-dropdown"></div>
     </div>
-    <div class="topbar-user">by Priya Yadav</div>
+    <div class="topbar-nav">
+        <a href="/" class="topbar-link">Home</a>
+        <a href="/order" class="topbar-link">Order Food</a>
+        <a href="/signin" class="topbar-link">Sign In</a>
+        <a href="/signup" class="topbar-link topbar-signup">Sign Up</a>
+    </div>
 </div>
 
 <!-- Sidebar -->
-<div class="sidebar">
+<div class="sidebar" style="position:relative;">
+    <button class="code-tip-btn" data-tip="sidebar-tip" style="top:10px;right:10px;z-index:10;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="code-tip" id="sidebar-tip" style="top:46px;right:10px;z-index:50;">
+        <div class="code-tip-header"><span>Sidebar — HTML / CSS / JS</span><button class="code-tip-close" onclick="this.closest('.code-tip').classList.remove('show')">&times;</button></div>
+        <div class="code-tip-body">
+            <div class="code-tip-item"><strong>Fixed Sidebar</strong><p><code>position: fixed; top: 56px; left: 0; width: 220px; height: calc(100vh - 56px)</code> — Sidebar stays in place while main content scrolls. <code>overflow-y: auto</code> makes it scrollable if modules overflow.</p></div>
+            <div class="code-tip-item"><strong>Module Switching (JS)</strong><p><code>showModule('search')</code> hides all <code>.module</code> divs (display:none) and shows only the clicked one (display:block). Also toggles <code>.active</code> class on sidebar buttons.</p></div>
+            <div class="code-tip-item"><strong>Active Button Highlight</strong><p><code>.sidebar-btn.active</code> gets <code>background: rgba(255,100,45,0.1); color: var(--orange)</code>. JS removes <code>.active</code> from all buttons, then adds it to the clicked one.</p></div>
+            <div class="code-tip-item"><strong>Main Content Offset</strong><p><code>.main-content { margin-left: 220px; padding-top: 56px }</code> — Pushes the content area to the right of the sidebar and below the topbar. Both values match the sidebar width and topbar height.</p></div>
+        </div>
+    </div>
     <div class="sidebar-label">MODULES</div>
     <button class="sidebar-btn active" data-module="search" onclick="showModule('search')">
-        <span class="sb-icon">&#x1F50D;</span> Trie Search
+        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></span> Search
     </button>
     <button class="sidebar-btn" data-module="restaurants" onclick="showModule('restaurants')">
-        <span class="sb-icon">&#x1F37D;&#xFE0F;</span> Restaurants
+        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><path d="M6 1v3"/><path d="M10 1v3"/><path d="M14 1v3"/></svg></span> Restaurants
     </button>
     <button class="sidebar-btn" data-module="orders" onclick="showModule('orders')">
-        <span class="sb-icon">&#x1F4E6;</span> Order Queue
+        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></span> Orders
     </button>
     <button class="sidebar-btn" data-module="riders" onclick="showModule('riders')">
-        <span class="sb-icon">&#x1F6F5;</span> Rider Dispatch
+        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span> Rider Dispatch
     </button>
     <button class="sidebar-btn" data-module="route" onclick="showModule('route')">
-        <span class="sb-icon">&#x1F5FA;&#xFE0F;</span> Route Planner
+        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span> Route Planner
     </button>
     <button class="sidebar-btn" data-module="delivery" onclick="showModule('delivery')">
-        <span class="sb-icon">&#x1F4E6;</span> Multi-Delivery
+        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 16l2 2 4-4"/><path d="M21 10V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4"/></svg></span> Multi-Delivery
     </button>
     <button class="sidebar-btn" data-module="trending" onclick="showModule('trending')">
-        <span class="sb-icon">&#x1F525;</span> Trending
+        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg></span> Trending
     </button>
     <button class="sidebar-btn" data-module="analytics" onclick="showModule('analytics')">
-        <span class="sb-icon">&#x1F4CA;</span> Analytics
+        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span> Analytics
     </button>
-    <div class="sidebar-label" style="margin-top:24px">DSA INFO</div>
+    <div class="sidebar-label" style="margin-top:24px">LEARN</div>
     <button class="sidebar-btn" data-module="dsamap" onclick="showModule('dsamap')">
-        <span class="sb-icon">&#x1F9E0;</span> DSA Map
+        <span class="sb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></span> DSA Map
     </button>
 </div>
 
@@ -56,17 +86,31 @@
 <div class="main-content">
 
     <!-- SEARCH MODULE -->
-    <div id="mod-search" class="module active">
+    <div id="mod-search" class="module active" style="position:relative;">
+        <button class="code-tip-btn" data-tip="module-tip" style="top:10px;right:10px;z-index:10;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+        </button>
+        <div class="code-tip" id="module-tip" style="top:46px;right:10px;z-index:50;">
+            <div class="code-tip-header"><span>Modules & Learn Panels — HTML / CSS / JS</span><button class="code-tip-close" onclick="this.closest('.code-tip').classList.remove('show')">&times;</button></div>
+            <div class="code-tip-body">
+                <div class="code-tip-item"><strong>Module Show/Hide</strong><p>Each module is a <code>&lt;div class="module"&gt;</code>. JS <code>showModule()</code> sets <code>display:none</code> on all modules, then <code>display:block</code> on the selected one. Only one is visible at a time — like a tab system.</p></div>
+                <div class="code-tip-item"><strong>Collapsible Learn Panels</strong><p><code>.learn-content { display: none }</code> by default. When <code>.learn-panel.open</code> is toggled, it becomes <code>display: block</code>. JS uses <strong>event delegation</strong>: one listener on <code>document</code> handles all <code>.learn-toggle</code> clicks.</p></div>
+                <div class="code-tip-item"><strong>Why Event Delegation?</strong><p>Instead of 7 separate <code>onclick</code> handlers (one per panel), one <code>document.addEventListener('click')</code> checks <code>e.target.closest('.learn-toggle')</code>. Fewer listeners = better performance + no double-fire bugs.</p></div>
+                <div class="code-tip-item"><strong>Two-Column Layout</strong><p><code>.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px }</code> — Used for "Traversal Steps | Results" side-by-side. On mobile, <code>grid-template-columns: 1fr</code> stacks them.</p></div>
+                <div class="code-tip-item"><strong>DSA Chip Badges</strong><p><code>.dsa-chip</code> uses <code>padding: 4px 12px; border-radius: 20px; font-size: 12px</code>. Each DSA type (<code>.trie</code>, <code>.heap</code>, <code>.graph</code>) gets a different background color via CSS classes.</p></div>
+                <div class="code-tip-item"><strong>Code Blocks in Learn Panels</strong><p><code>pre.code-block { background: #1E1E1E; color: #D4D4D4; padding: 16px; border-radius: 8px; overflow-x: auto }</code> — Dark-themed code blocks with horizontal scroll for long lines. Uses monospace <code>font-family</code>.</p></div>
+            </div>
+        </div>
         <div class="module-header">
             <div>
-                <h2>Trie-Based Autocomplete Search</h2>
-                <p class="module-desc">Type a prefix and watch the Trie traverse character-by-character in O(L) time</p>
+                <h2>Smart Search</h2>
+                <p class="module-desc">Search restaurants and dishes instantly as you type</p>
             </div>
             <span class="dsa-chip trie">DSA: Trie</span>
         </div>
         <div class="learn-panel">
-            <div class="learn-toggle" onclick="toggleLearn(this)">
-                <span>&#x1F4D6; How It Works — Trie Data Structure</span>
+            <div class="learn-toggle">
+                <span>How It Works — Trie Data Structure</span>
                 <span class="learn-arrow">&#x25BC;</span>
             </div>
             <div class="learn-content">
@@ -178,14 +222,14 @@ searchPrefix(prefix) {
     <div id="mod-orders" class="module">
         <div class="module-header">
             <div>
-                <h2>Order Processing Queue (FIFO)</h2>
-                <p class="module-desc">Orders are processed First-In-First-Out. Place an order and watch the state machine.</p>
+                <h2>Order Queue</h2>
+                <p class="module-desc">View and manage all orders. Orders are processed in the sequence they are placed.</p>
             </div>
             <span class="dsa-chip queue">DSA: Queue</span>
         </div>
         <div class="learn-panel">
-            <div class="learn-toggle" onclick="toggleLearn(this)">
-                <span>&#x1F4D6; How It Works — Queue + State Machine</span>
+            <div class="learn-toggle">
+                <span>How It Works — Queue + State Machine</span>
                 <span class="learn-arrow">&#x25BC;</span>
             </div>
             <div class="learn-content">
@@ -275,14 +319,14 @@ function getNextState(current) {
     <div id="mod-riders" class="module">
         <div class="module-header">
             <div>
-                <h2>Rider Assignment Engine</h2>
-                <p class="module-desc">Select a restaurant — Min Heap ranks riders by distance, nearest gets assigned first</p>
+                <h2>Rider Assignment</h2>
+                <p class="module-desc">Automatically assigns the nearest available rider to each restaurant</p>
             </div>
             <span class="dsa-chip heap">DSA: Min Heap</span>
         </div>
         <div class="learn-panel">
-            <div class="learn-toggle" onclick="toggleLearn(this)">
-                <span>&#x1F4D6; How It Works — Min Heap (Priority Queue)</span>
+            <div class="learn-toggle">
+                <span>How It Works — Min Heap (Priority Queue)</span>
                 <span class="learn-arrow">&#x25BC;</span>
             </div>
             <div class="learn-content">
@@ -387,14 +431,14 @@ const nearest = heap.extractMin(); // Assigned!</pre>
     <div id="mod-route" class="module">
         <div class="module-header">
             <div>
-                <h2>Route Planning — Dijkstra's Algorithm</h2>
-                <p class="module-desc">Find shortest path through the city road network</p>
+                <h2>Route Planner</h2>
+                <p class="module-desc">Find the fastest delivery route between any two locations in the city</p>
             </div>
             <span class="dsa-chip graph">DSA: Dijkstra</span>
         </div>
         <div class="learn-panel">
-            <div class="learn-toggle" onclick="toggleLearn(this)">
-                <span>&#x1F4D6; How It Works — Graph + Dijkstra's Algorithm</span>
+            <div class="learn-toggle">
+                <span>How It Works — Graph + Dijkstra's Algorithm</span>
                 <span class="learn-arrow">&#x25BC;</span>
             </div>
             <div class="learn-content">
@@ -499,14 +543,14 @@ dijkstra(start, end) {
     <div id="mod-delivery" class="module">
         <div class="module-header">
             <div>
-                <h2>Multi-Order Delivery Optimization</h2>
-                <p class="module-desc">Rider carries multiple orders — Greedy picks nearest customer first at each step</p>
+                <h2>Multi-Order Delivery</h2>
+                <p class="module-desc">Optimize delivery when a rider carries multiple orders at once</p>
             </div>
             <span class="dsa-chip greedy">DSA: Greedy</span>
         </div>
         <div class="learn-panel">
-            <div class="learn-toggle" onclick="toggleLearn(this)">
-                <span>&#x1F4D6; How It Works — Greedy Algorithm</span>
+            <div class="learn-toggle">
+                <span>How It Works — Greedy Algorithm</span>
                 <span class="learn-arrow">&#x25BC;</span>
             </div>
             <div class="learn-content">
@@ -590,14 +634,14 @@ function optimizeDeliveryRoute(riderLocation, deliveries) {
     <div id="mod-trending" class="module">
         <div class="module-header">
             <div>
-                <h2>Trending Restaurants — Top-K</h2>
-                <p class="module-desc">Max Heap extracts top restaurants by order count without full sort</p>
+                <h2>Trending Restaurants</h2>
+                <p class="module-desc">See the most popular restaurants ranked by total orders</p>
             </div>
             <span class="dsa-chip heap">DSA: Max Heap</span>
         </div>
         <div class="learn-panel">
-            <div class="learn-toggle" onclick="toggleLearn(this)">
-                <span>&#x1F4D6; How It Works — Max Heap (Top-K Problem)</span>
+            <div class="learn-toggle">
+                <span>How It Works — Max Heap (Top-K Problem)</span>
                 <span class="learn-arrow">&#x25BC;</span>
             </div>
             <div class="learn-content">
@@ -650,14 +694,14 @@ for (let i = 0; i < 10; i++) {
     <div id="mod-analytics" class="module">
         <div class="module-header">
             <div>
-                <h2>Admin Analytics Dashboard</h2>
-                <p class="module-desc">Aggregated metrics using prefix sum calculations</p>
+                <h2>Analytics</h2>
+                <p class="module-desc">Overview of orders, revenue, ratings, and delivery performance</p>
             </div>
             <span class="dsa-chip prefix">DSA: Prefix Sum</span>
         </div>
         <div class="learn-panel">
-            <div class="learn-toggle" onclick="toggleLearn(this)">
-                <span>&#x1F4D6; How It Works — Prefix Sum / Aggregation</span>
+            <div class="learn-toggle">
+                <span>How It Works — Prefix Sum / Aggregation</span>
                 <span class="learn-arrow">&#x25BC;</span>
             </div>
             <div class="learn-content">
@@ -707,7 +751,7 @@ ORDER_STATES.forEach(s => {
         <div class="module-header">
             <div>
                 <h2>DSA Concept Map</h2>
-                <p class="module-desc">Every algorithm used in this project mapped to its real-world use case</p>
+                <p class="module-desc">See how each data structure powers a real feature in this app</p>
             </div>
         </div>
         <div id="dsaMapResult" class="dsamap-result"></div>
@@ -715,6 +759,7 @@ ORDER_STATES.forEach(s => {
 
 </div>
 
+<script src="tips.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

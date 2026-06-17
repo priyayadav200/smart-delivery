@@ -3,6 +3,16 @@
 
 const API = '';
 
+// How It Works panel toggle
+document.addEventListener('click', function(e) {
+    const toggle = e.target.closest('.hiw-toggle');
+    if (toggle) {
+        const panel = toggle.closest('.hiw-panel');
+        if (panel) panel.classList.toggle('open');
+    }
+});
+
+
 // ========== IMAGE MAP ==========
 const FOOD_IMAGES = {
     pizza: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop',
@@ -16,7 +26,7 @@ const FOOD_IMAGES = {
     icecream: 'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=400&h=300&fit=crop',
     sushi: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=400&h=300&fit=crop',
     rolls: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop',
-    cafe: 'https://images.unsplash.com/photo-1447933601403-56dc2df6e3f5?w=400&h=300&fit=crop',
+    cafe: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop',
     punjabi: 'https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?w=400&h=300&fit=crop',
     lebanese: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=400&h=300&fit=crop',
 };

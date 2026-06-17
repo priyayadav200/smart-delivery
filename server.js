@@ -410,8 +410,11 @@ app.get('/api/dsa-info', (req, res) => {
 
 // Serve pages
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
-app.get('/app', (req, res) => res.sendFile(path.join(__dirname, 'public', 'app.html')));
+app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'public', 'app.html')));
+app.get('/app', (req, res) => res.redirect('/admin'));
 app.get('/order', (req, res) => res.sendFile(path.join(__dirname, 'public', 'user.html')));
+app.get('/signin', (req, res) => res.sendFile(path.join(__dirname, 'public', 'signin.html')));
+app.get('/signup', (req, res) => res.sendFile(path.join(__dirname, 'public', 'signup.html')));
 
 const PORT = process.env.PORT || 3006;
 app.listen(PORT, () => console.log(`Smart Delivery running on http://localhost:${PORT}`));

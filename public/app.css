@@ -29,7 +29,11 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--tex
     font-size: 0.85rem; background: var(--bg); outline: none; font-family: inherit;
 }
 .topbar-search input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,100,45,0.1); }
-.topbar-user { margin-left: auto; font-size: 0.8rem; color: var(--text-light); font-weight: 500; }
+.topbar-nav { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.topbar-link { font-size: 0.85rem; font-weight: 500; color: var(--text-light); }
+.topbar-link:hover { color: var(--orange); }
+.topbar-signup { padding: 6px 16px; background: var(--orange); color: #fff !important; border-radius: 8px; font-weight: 600; }
+.topbar-signup:hover { background: #FF8A5C; }
 .search-dropdown {
     position: absolute; top: 100%; left: 0; right: 0; background: #fff;
     border: 1px solid var(--border); border-radius: 8px; margin-top: 4px;

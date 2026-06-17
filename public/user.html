@@ -7,14 +7,46 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="user.css">
+    <link rel="stylesheet" href="tips.css">
 </head>
 <body>
 
 <!-- Navbar -->
-<nav class="navbar" id="navbar">
+<nav class="navbar" id="navbar" style="position:relative;">
+    <button class="code-tip-btn code-tip-btn-nav" data-tip="nav-tip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="code-tip code-tip-nav" id="nav-tip">
+        <div class="code-tip-header">
+            <span>Navbar + Cart — HTML / CSS / JS</span>
+            <button class="code-tip-close" onclick="this.closest('.code-tip').classList.remove('show')">&times;</button>
+        </div>
+        <div class="code-tip-body">
+            <div class="code-tip-item">
+                <strong>Sticky Navbar</strong>
+                <p><code>position: sticky; top: 0; z-index: 100</code> — Keeps the navbar fixed at the top when scrolling. <code>z-index</code> ensures it stays above all other content. <code>backdrop-filter: blur()</code> adds the frosted glass effect.</p>
+            </div>
+            <div class="code-tip-item">
+                <strong>Flexbox Layout</strong>
+                <p><code>display: flex; align-items: center; justify-content: space-between</code> — Logo on left, search in center (with <code>flex: 1</code>), actions on right. <code>gap: 16px</code> handles spacing.</p>
+            </div>
+            <div class="code-tip-item">
+                <strong>Cart Badge (Count)</strong>
+                <p>The red circle uses <code>position: absolute; top: -4px; right: -4px</code> on the cart button (which is <code>position: relative</code>). JS updates <code>textContent</code> when items are added.</p>
+            </div>
+            <div class="code-tip-item">
+                <strong>Cart Sidebar</strong>
+                <p>The sidebar uses <code>position: fixed; right: 0; transform: translateX(100%)</code> (hidden). Adding <code>.open</code> sets <code>transform: translateX(0)</code> to slide it in. A dark overlay covers the background.</p>
+            </div>
+            <div class="code-tip-item">
+                <strong>JS: Cart State</strong>
+                <p>Cart is stored in a JS object <code>{ itemId: { name, price, qty } }</code>. Adding items checks if the item exists (increment qty) or creates new entry. Total is calculated with <code>Object.values(cart).reduce()</code>.</p>
+            </div>
+        </div>
+    </div>
     <div class="nav-inner">
         <a href="/order" class="nav-logo">
-            <span class="logo-icon">&#x1F680;</span>
+            <svg class="logo-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF642D" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
             <span class="logo-text">SmartDelivery</span>
         </a>
         <div class="nav-location" id="navLocation">
@@ -28,6 +60,8 @@
             <div class="search-dropdown" id="searchDropdown"></div>
         </div>
         <div class="nav-actions">
+            <a href="/" class="nav-link-btn">Overview</a>
+            <a href="/admin" class="nav-link-btn">Admin Dashboard</a>
             <button class="nav-cart-btn" id="cartBtn" onclick="toggleCart()">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
                 <span class="cart-badge" id="cartBadge">0</span>
@@ -52,15 +86,116 @@
                     <input type="text" id="heroSearchInput" placeholder="Search for restaurants or dishes..." autocomplete="off">
                 </div>
             </div>
+            <button class="code-tip-btn" data-tip="hero-tip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="code-tip" id="hero-tip">
+                <div class="code-tip-header">
+                    <span>Hero Section — HTML / CSS</span>
+                    <button class="code-tip-close" onclick="this.closest('.code-tip').classList.remove('show')">&times;</button>
+                </div>
+                <div class="code-tip-body">
+                    <div class="code-tip-item">
+                        <strong>Background Image + Overlay</strong>
+                        <p>The food image is set via <code>background: url(...) center/cover</code> on the section. The dark overlay uses <code>position: absolute; inset: 0</code> with a <code>linear-gradient</code> so text stays readable.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>Centering Content</strong>
+                        <p><code>display: flex; flex-direction: column; align-items: center; justify-content: center</code> — Flexbox centers everything vertically and horizontally inside the hero.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>Search Bar</strong>
+                        <p>Uses <code>border-radius: 50px</code> for the pill shape and <code>box-shadow</code> for depth. The input has <code>border: none; outline: none</code> and the wrapper handles the border styling.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>z-index Layering</strong>
+                        <p>The overlay is <code>z-index: 1</code>, content is <code>z-index: 2</code> — this ensures text sits above the dark overlay. Without this, the gradient would cover the text.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works — Search -->
+        <section class="hiw-section">
+            <div class="container">
+                <div class="hiw-panel">
+                    <div class="hiw-toggle">
+                        <div class="hiw-toggle-left">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF642D" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                            <span>How Search Works — Trie Data Structure</span>
+                        </div>
+                        <svg class="hiw-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <div class="hiw-content">
+                        <div class="hiw-grid">
+                            <div class="hiw-card">
+                                <h4>What happens when you type?</h4>
+                                <p>Each character you type walks down a <strong>Trie</strong> (tree) — one node per letter. Typing "piz" takes exactly 3 steps to reach all "Pizza" results, no matter how many restaurants exist.</p>
+                            </div>
+                            <div class="hiw-card">
+                                <h4>Why not just filter an array?</h4>
+                                <p><code>Array.filter()</code> scans every restaurant on every keystroke — <strong>O(n)</strong>. The Trie only walks the prefix path — <strong>O(L)</strong> where L is what you typed. Much faster at scale.</p>
+                            </div>
+                            <div class="hiw-card hiw-visual">
+                                <pre>      (root)
+     /  |  \
+    p   b   d
+    |   |   |
+    i   u   o
+    |   |   |
+    z   r   s
+    |   |   |
+    z   g   a
+    |   |
+    a   e
+    |   |
+ Pizza Burger Dosa</pre>
+                            </div>
+                        </div>
+                        <p class="hiw-api">API: <code>GET /api/search?q=piz</code> — Backend file: <code>dsa/trie.js</code></p>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Category Filters -->
-        <section class="categories-section">
+        <section class="categories-section" style="position:relative;">
+            <button class="code-tip-btn" data-tip="cat-tip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="code-tip" id="cat-tip">
+                <div class="code-tip-header">
+                    <span>Horizontal Scroll — CSS</span>
+                    <button class="code-tip-close" onclick="this.closest('.code-tip').classList.remove('show')">&times;</button>
+                </div>
+                <div class="code-tip-body">
+                    <div class="code-tip-item">
+                        <strong>Horizontal Scrollable Row</strong>
+                        <p><code>display: flex; overflow-x: auto; gap: 16px</code> — Items sit in a row and scroll horizontally when they overflow. No carousel library needed.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>Hide Scrollbar</strong>
+                        <p><code>scrollbar-width: none</code> (Firefox) and <code>::-webkit-scrollbar { display: none }</code> (Chrome/Safari) hides the scrollbar for a cleaner look while keeping scroll functionality.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>Circular Images</strong>
+                        <p><code>border-radius: 50%; overflow: hidden</code> on the image wrapper makes it a circle. The <code>object-fit: cover</code> on the img ensures it fills without distortion.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>Active State</strong>
+                        <p>Clicking a pill adds class <code>.active</code> via JS. CSS then applies <code>border-color: var(--orange)</code> on the image and <code>color: var(--orange)</code> on the label.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>JS: Category Filter</strong>
+                        <p>Each button has <code>data-filter="pizza"</code>. On click, JS reads this value and filters restaurants by matching <code>cuisine</code> or <code>image</code> field. <code>document.querySelectorAll('.cat-pill')</code> loops through to toggle active class.</p>
+                    </div>
+                </div>
+            </div>
             <div class="container">
                 <h2 class="section-heading">What's on your mind?</h2>
                 <div class="categories-scroll" id="categoriesScroll">
                     <button class="cat-pill active" data-filter="all">
-                        <span class="cat-emoji">&#127860;</span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF642D" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><path d="M6 1v3"/><path d="M10 1v3"/><path d="M14 1v3"/></svg>
                         <span>All</span>
                     </button>
                     <button class="cat-pill" data-filter="pizza">
@@ -116,7 +251,7 @@
                         <span>Lebanese</span>
                     </button>
                     <button class="cat-pill" data-filter="cafe">
-                        <img src="https://images.unsplash.com/photo-1447933601403-56dc2df6e3f5?w=80&h=80&fit=crop" alt="Cafe">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=80&h=80&fit=crop" alt="Cafe">
                         <span>Cafe</span>
                     </button>
                 </div>
@@ -124,18 +259,120 @@
         </section>
 
         <!-- Trending -->
-        <section class="trending-section">
+        <section class="trending-section" style="position:relative;">
+            <button class="code-tip-btn" data-tip="trend-tip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="code-tip" id="trend-tip">
+                <div class="code-tip-header">
+                    <span>Trending Cards — HTML / CSS / JS</span>
+                    <button class="code-tip-close" onclick="this.closest('.code-tip').classList.remove('show')">&times;</button>
+                </div>
+                <div class="code-tip-body">
+                    <div class="code-tip-item">
+                        <strong>Cards with Horizontal Scroll</strong>
+                        <p><code>display: flex; overflow-x: auto; gap: 20px; scroll-snap-type: x mandatory</code> — Each card snaps into place while scrolling. <code>min-width: 280px</code> prevents cards from shrinking.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>Rank Badge (Positioned)</strong>
+                        <p>The "#1" badge uses <code>position: absolute; top: 12px; left: 12px</code> inside a <code>position: relative</code> parent. This places it on top of the card image.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>Image Aspect Ratio</strong>
+                        <p>The image container has a fixed <code>height: 180px</code> with <code>overflow: hidden</code>. The img uses <code>object-fit: cover</code> so it fills the space without stretching.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>JS: Dynamic Rendering</strong>
+                        <p><code>fetch('/api/trending')</code> gets data from the backend. JS creates card HTML using template literals (<code>`...${variable}...`</code>) and appends to the container with <code>innerHTML</code>.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>Hover Effect</strong>
+                        <p><code>transition: transform 0.25s, box-shadow 0.25s</code> on the card, then <code>:hover { transform: translateY(-4px); box-shadow: ... }</code> — gives a subtle lift effect on mouse over.</p>
+                    </div>
+                </div>
+            </div>
             <div class="container">
                 <div class="section-header">
-                    <h2 class="section-heading">Trending Now <span class="fire-icon">&#128293;</span></h2>
+                    <h2 class="section-heading">Trending Now <svg class="fire-icon" width="20" height="20" viewBox="0 0 24 24" fill="#FF642D" stroke="none"><path d="M12 23c-3.866 0-7-3.134-7-7 0-3.037 2.346-6.44 4.95-8.96a.75.75 0 011.15.14c.687 1.063 1.482 1.885 2.24 2.497C14.04 5.58 13.02 2.26 12.9 1.9a.75.75 0 011.27-.53C17.1 4.2 19 8.29 19 12c0 5.29-3.13 8-7 11z"/></svg></h2>
                     <p class="section-sub">Most ordered restaurants in Gurgaon</p>
                 </div>
                 <div class="trending-scroll" id="trendingScroll"></div>
             </div>
         </section>
 
+        <!-- How It Works — Trending -->
+        <section class="hiw-section">
+            <div class="container">
+                <div class="hiw-panel">
+                    <div class="hiw-toggle">
+                        <div class="hiw-toggle-left">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF642D" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+                            <span>How Trending Works — Max Heap (Top-K)</span>
+                        </div>
+                        <svg class="hiw-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <div class="hiw-content">
+                        <div class="hiw-grid">
+                            <div class="hiw-card">
+                                <h4>How are top restaurants picked?</h4>
+                                <p>A <strong>Max Heap</strong> keeps the restaurant with the highest order count at the top. To get the top 8, we extract the max 8 times — <strong>O(K log n)</strong> instead of sorting everything.</p>
+                            </div>
+                            <div class="hiw-card">
+                                <h4>Why not just sort?</h4>
+                                <p>Sorting all restaurants is <strong>O(n log n)</strong>. A heap only maintains the top-K, so with 10,000 restaurants it's significantly faster when you only need a few.</p>
+                            </div>
+                            <div class="hiw-card hiw-visual">
+                                <pre>    Max Heap (by orders):
+         [6200]
+        /      \
+    [5100]    [4500]
+    /    \
+ [4100] [3800]
+
+ Extract max → Biryani Blues (6200)
+ Extract max → Tandoori Nights (5100)
+ Extract max → Chai & Snacks (4500)</pre>
+                            </div>
+                        </div>
+                        <p class="hiw-api">API: <code>GET /api/trending</code> — Backend file: <code>dsa/heap.js</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- All Restaurants -->
-        <section class="restaurants-section">
+        <section class="restaurants-section" style="position:relative;">
+            <button class="code-tip-btn" data-tip="grid-tip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="code-tip" id="grid-tip">
+                <div class="code-tip-header">
+                    <span>Restaurant Grid — CSS Grid / JS</span>
+                    <button class="code-tip-close" onclick="this.closest('.code-tip').classList.remove('show')">&times;</button>
+                </div>
+                <div class="code-tip-body">
+                    <div class="code-tip-item">
+                        <strong>Responsive Grid Layout</strong>
+                        <p><code>display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))</code> — Auto-fills columns that are at least 280px wide. On mobile it becomes 1 column, on desktop 3-4 columns. No media queries needed for the grid itself.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>Card Structure</strong>
+                        <p>Each card is an <code>&lt;article&gt;</code> with: image container (relative position for badges), body section with flexbox for name + rating, and a bottom row with delivery info.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>Rating Badge</strong>
+                        <p>The green badge uses <code>background: var(--green); color: #fff; border-radius: 6px; padding: 2px 8px</code>. The star is an inline SVG. This is how Zomato/Swiggy style their ratings.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>JS: fetch + forEach</strong>
+                        <p><code>fetch('/api/restaurants').then(r => r.json()).then(data => { data.forEach(r => grid.appendChild(createCard(r))) })</code> — Fetches restaurant data from the API and builds cards dynamically.</p>
+                    </div>
+                    <div class="code-tip-item">
+                        <strong>JS: Sort & Filter</strong>
+                        <p>Sorting uses <code>[...array].sort((a,b) => b.rating - a.rating)</code>. The spread <code>[...]</code> creates a copy so original data isn't mutated. Filter uses <code>.filter(r => r.cuisine.includes(category))</code>.</p>
+                    </div>
+                </div>
+            </div>
             <div class="container">
                 <div class="section-header">
                     <h2 class="section-heading" id="restaurantsHeading">All Restaurants</h2>
@@ -144,6 +381,61 @@
                 <div class="restaurants-grid" id="restaurantsGrid"></div>
             </div>
         </section>
+        <!-- How It Works — Orders, Routing, Dispatch -->
+        <section class="hiw-section">
+            <div class="container">
+                <div class="hiw-panel">
+                    <div class="hiw-toggle">
+                        <div class="hiw-toggle-left">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF642D" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>How Delivery Works — Queue, Heap & Dijkstra</span>
+                        </div>
+                        <svg class="hiw-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
+                    <div class="hiw-content">
+                        <div class="hiw-grid">
+                            <div class="hiw-card">
+                                <h4>Order Queue (FIFO)</h4>
+                                <p>Orders go into a <strong>Queue</strong> and are processed first-come-first-served. Each order moves through states: <em>Placed → Accepted → Preparing → Picked Up → On the Way → Delivered</em>.</p>
+                                <p class="hiw-api-inline">API: <code>POST /api/orders</code> — File: <code>dsa/queue.js</code></p>
+                            </div>
+                            <div class="hiw-card">
+                                <h4>Rider Assignment (Min Heap)</h4>
+                                <p>When an order is accepted, a <strong>Min Heap</strong> finds the nearest available rider by distance. The closest rider is always at the top — extracted in <strong>O(log n)</strong>.</p>
+                                <p class="hiw-api-inline">API: <code>GET /api/riders/assign/:id</code> — File: <code>dsa/heap.js</code></p>
+                            </div>
+                            <div class="hiw-card">
+                                <h4>Route Planning (Dijkstra)</h4>
+                                <p><strong>Dijkstra's algorithm</strong> finds the shortest path through the city's road network (12 nodes, 18 edges). It picks the lowest-cost unvisited node at each step until the destination is reached.</p>
+                                <p class="hiw-api-inline">API: <code>GET /api/route/:from/:to</code> — File: <code>dsa/graph.js</code></p>
+                            </div>
+                            <div class="hiw-card hiw-visual">
+                                <pre>  City Graph (Gurgaon):
+
+  Sector29 --3-- DLF_Ph3
+     |  \          |
+     4    2        5
+     |      \      |
+  Sector14   Sector56
+     |          |
+     6          3
+     |          |
+  Sector47 --4-- Sector43
+
+  Dijkstra: Sector29 → Sector43
+  Path: 29 → 56 → 43 (cost: 5)</pre>
+                            </div>
+                        </div>
+                        <div class="hiw-card" style="margin-top:12px;">
+                            <h4>Multi-Delivery (Greedy Algorithm)</h4>
+                            <p>When a rider carries multiple orders, a <strong>Greedy algorithm</strong> picks the nearest drop-off at each step. Not always globally optimal, but fast and practical — <strong>O(n²)</strong>.</p>
+                            <p class="hiw-api-inline">API: <code>POST /api/optimize-delivery</code> — File: <code>dsa/greedy.js</code></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </div>
 
     <!-- RESTAURANT DETAIL VIEW -->
@@ -183,7 +475,7 @@
     </div>
     <div class="cart-body" id="cartBody">
         <div class="cart-empty" id="cartEmpty">
-            <div class="cart-empty-icon">&#x1F6D2;</div>
+            <div class="cart-empty-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></div>
             <p>Your cart is empty</p>
             <span>Add items from a restaurant to get started</span>
         </div>
@@ -208,19 +500,20 @@
     <div class="container">
         <div class="footer-inner">
             <div class="footer-brand">
-                <span class="logo-icon">&#x1F680;</span>
+                <svg class="logo-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF642D" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                 <span class="logo-text">SmartDelivery</span>
             </div>
             <p>Built with DSA-powered backend &mdash; by <strong>Priya Yadav</strong></p>
             <div class="footer-links">
                 <a href="/">Project Overview</a>
-                <a href="/app">Dashboard</a>
+                <a href="/admin">Dashboard</a>
                 <a href="/order">Order Food</a>
             </div>
         </div>
     </div>
 </footer>
 
+<script src="tips.js"></script>
 <script src="user.js"></script>
 </body>
 </html>

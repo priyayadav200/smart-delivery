@@ -1,0 +1,57 @@
+/* SmartDelivery — Code Learning Tips (shared across all pages) */
+.code-tip-btn {
+    position: absolute; top: 12px; right: 12px; z-index: 10;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #fff; border: 1.5px solid #FF642D;
+    color: #FF642D; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+}
+.code-tip-btn:hover { background: #FF642D; color: #fff; transform: scale(1.1); }
+.code-tip-btn-nav { top: auto; bottom: -16px; right: 20px; z-index: 101; }
+
+.code-tip {
+    display: none; position: absolute; top: 100%; right: 12px; z-index: 50;
+    width: 380px; max-height: 480px; overflow-y: auto;
+    background: #fff; border: 1px solid #E8E8E8; border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+.code-tip.show { display: block; }
+.code-tip-nav { top: 60px; right: 20px; z-index: 102; }
+.code-tip-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; background: #1C1C1C; color: #fff;
+    border-radius: 12px 12px 0 0; position: sticky; top: 0; z-index: 1;
+}
+.code-tip-header span { font-size: 0.85rem; font-weight: 700; }
+.code-tip-close {
+    background: none; border: none; color: rgba(255,255,255,0.6);
+    font-size: 1.3rem; cursor: pointer; line-height: 1;
+}
+.code-tip-close:hover { color: #fff; }
+.code-tip-body { padding: 12px; }
+.code-tip-item {
+    padding: 12px; margin-bottom: 8px; border-radius: 8px;
+    background: #F8F8F8; border: 1px solid #f0f0f0;
+}
+.code-tip-item:last-child { margin-bottom: 0; }
+.code-tip-item strong {
+    display: block; font-size: 0.82rem; font-weight: 700;
+    color: #1C1C1C; margin-bottom: 6px;
+}
+.code-tip-item p {
+    font-size: 0.78rem; color: #696969; line-height: 1.6; margin: 0;
+}
+.code-tip-item code {
+    background: #1C1C1C; color: #b8f5b0; padding: 2px 6px;
+    border-radius: 4px; font-size: 0.72rem; font-family: 'Courier New', monospace;
+}
+
+/* Auth page specific positioning */
+.auth-page .code-tip-btn { z-index: 10; }
+.auth-page .code-tip { z-index: 50; }
+
+@media (max-width: 480px) {
+    .code-tip { width: 300px; right: 4px; }
+}
